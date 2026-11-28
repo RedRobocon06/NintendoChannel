@@ -92,7 +92,7 @@ func formatGenreText(rawGenre string) string {
 	return strings.Join(genres, ", ")
 }
 
-func (i *Info) MakeInfo(fileID uint32, game *gametdb.Game, title, synopsis string, region constants.Region, language constants.Language, titleType constants.TitleType, ratingDescriptors []string, recommendations map[string]common.TitleRecommendation, demos []DemoTable) {
+func (i *Info) MakeInfo(fileID uint32, game *gametdb.Game, title, synopsis string, region constants.Region, language constants.Language, titleType constants.TitleType, ratingDescriptors []string, recommendations map[string]common.TitleRecommendation, demos []DemoTable, videos []VideoTable) {
 	i.GetSupportedControllers(&game.Controllers)
 	i.GetSupportedFeatures(game)
 	i.GetSupportedLanguages(game.Languages)
@@ -174,6 +174,7 @@ func (i *Info) MakeInfo(fileID uint32, game *gametdb.Game, title, synopsis strin
 	i.WriteRatingImage(imageBuffer, region)
 	i.WriteRatingDescriptor(imageBuffer, region, ratingDescriptors)
 	i.WriteDemos(imageBuffer, demos)
+	i.WriteVideos(imageBuffer, videos)
 	i.Header.Filesize = i.GetCurrentSize(imageBuffer)
 	temp.Reset()
 
