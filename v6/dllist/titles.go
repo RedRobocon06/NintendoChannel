@@ -323,7 +323,11 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 				demos = MatchDemos(l.region, id, fullTitle)
 			}
 
-			i.MakeInfo(id, &game, fullTitle, synopsis, l.region, l.language, defaultTitleType, game.Rating.Descriptor, recommendations, demos)
+			videos := l.MatchVideos(game.ID, fullTitle)
+			if len(videos) > 0 {
+				l.TitleTable[len(l.TitleTable)-1].OtherFlags |= 2
+			}
+			i.MakeInfo(id, &game, fullTitle, synopsis, l.region, l.language, defaultTitleType, game.Rating.Descriptor, recommendations, demos, videos)
 		}
 	}
 }
@@ -644,7 +648,7 @@ func (t *TitleTable) DetermineOtherFlags(game gametdb.Game) {
 		}
 	}
 
-	// TODO: We don't have titles with any videos at the moment
+	// TODO: We don't have titles with any videos at the moment (or do we)
 	t.OtherFlags = uint8(value & mask)
 }
 
