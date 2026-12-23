@@ -11,7 +11,9 @@ import (
 	"math"
 	"slices"
 	"strconv"
+	"os"
 	"strings"
+	"sync"
 	"unicode/utf16"
 
 	"github.com/mitchellh/go-wordwrap"
@@ -138,6 +140,35 @@ var gameTDBRatingToRatingID = map[string]map[string]uint8{
 	},
 }
 
+var (
+	blacklistOnce sync.Once
+	blacklistIDs  map[string]bool
+)
+
+func loadBlacklist() {
+	blacklistIDs = make(map[string]bool)
+	data, err := os.ReadFile("blacklist.txt")
+	if err != nil {
+		return
+	}
+	for _, raw := range strings.Split(string(data), "\n") {
+		if idx := strings.Index(raw, "#"); idx != -1 {
+			raw = raw[:idx]
+		}
+		line := strings.ToUpper(strings.TrimSpace(raw))
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		blacklistIDs[line] = true
+	}
+}
+
+func isBlacklisted(gameID string) bool {
+	blacklistOnce.Do(loadBlacklist)
+	id := strings.ToUpper(strings.TrimSpace(gameID))
+	return blacklistIDs[id] || (len(id) >= 4 && blacklistIDs[id[:4]])
+}
+
 func (l *List) MakeTitleTable() {
 	l.Header.TitleTableOffset = l.GetCurrentSize()
 
@@ -201,6 +232,10 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 			}
 
 			if game.ID[3] != regionToCodeTDB[l.region] {
+				continue
+			}
+
+			if isBlacklisted(game.ID) {
 				continue
 			}
 
