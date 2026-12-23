@@ -3,6 +3,8 @@ package dllist
 import (
 	"NintendoChannel/common"
 	"NintendoChannel/constants"
+	"NintendoChannel/v6/info"
+	"regexp"
 	"strings"
 	"time"
 	"unicode/utf16"
@@ -18,10 +20,9 @@ type VideoTable struct {
 	RatingID    uint8
 	Unknown3    uint8
 	IsNew       uint8
-	// Starts at 1 and incremented by 1
-	VideoIndex uint8
-	Unknown4   [2]byte
-	Title      [123]uint16
+	VideoIndex  uint8
+	Unknown4    [2]byte
+	Title       [102]uint16
 }
 
 type NewVideoTable struct {
@@ -49,6 +50,88 @@ type PopularVideosTable struct {
 	Title       [102]uint16
 }
 
+var videoTitleSuffix = regexp.MustCompile(`(?i)\s*[-:]?\s*(discovery\s+trailer|teaser\s+trailer|launch\s+trailer|announcement\s+trailer|gameplay\s+trailer|story\s+trailer|info\s+video|tv\s+spot|commercial|overview|gameplay|trailer|teaser|video)\s*$`)
+
+func (l *List) MatchVideos(gameID string, fullTitle string) []info.VideoTable {
+	wantCode := strings.ToUpper(strings.TrimSpace(gameID))
+	wantName := normalizeTitle(fullTitle)
+
+	rows, err := pool.Query(ctx, constants.GetVideoQueryString(l.language))
+	common.CheckError(err)
+	defer rows.Close()
+
+	var matched []info.VideoTable
+	for rows.Next() {
+		var id int
+		var queriedTitle string
+		var length int
+		var videoType uint8
+		var dateAdded time.Time
+		var vGameID string
+
+		err = rows.Scan(&id, &queriedTitle, &length, &videoType, &dateAdded, &vGameID)
+		common.CheckError(err)
+
+		vCode := strings.ToUpper(strings.TrimSpace(vGameID))
+		isMatch := len(wantCode) >= 3 && len(vCode) >= 3 && (wantCode == vCode || wantCode[:3] == vCode[:3])
+		if !isMatch && wantName != "" {
+			firstLine, _, _ := strings.Cut(strings.ReplaceAll(strings.TrimSpace(queriedTitle), "\r\n", "\n"), "\n")
+			if normalizeTitle(firstLine) == wantName || normalizeTitle(videoTitleSuffix.ReplaceAllString(firstLine, "")) == wantName {
+				isMatch = true
+			}
+		}
+		if isMatch {
+			cleanTitle := strings.ReplaceAll(strings.ReplaceAll(strings.TrimSpace(queriedTitle), "\r\n", " "), "\n", " ")
+			var infoTitle [51]uint16
+			copy(infoTitle[:50], utf16.Encode([]rune(cleanTitle)))
+
+			matched = append(matched, info.VideoTable{
+				ID:          uint32(id),
+				VideoType:   videoType,
+				Unknown:     [14]byte{},
+				RatingID:    9,
+				VideoLength: uint16(length),
+				Unknown2:    1,
+				Title:       infoTitle,
+			})
+		}
+	}
+
+	return matched
+}
+
+func (l *List) resolveVideoTitleID(vCode string, queriedTitle string) uint32 {
+	cleanCode := strings.ToUpper(strings.TrimSpace(vCode))
+	if len(cleanCode) >= 3 {
+		for idx := range l.TitleTable {
+			t := &l.TitleTable[idx]
+			tCode := strings.ToUpper(strings.TrimRight(string(t.TitleID[:]), "\x00"))
+			if tCode == cleanCode || (len(tCode) == 4 && len(cleanCode) == 4 && tCode[:3] == cleanCode[:3]) {
+				return t.ID
+			}
+		}
+	}
+
+	firstLine, _, _ := strings.Cut(strings.ReplaceAll(strings.TrimSpace(queriedTitle), "\r\n", "\n"), "\n")
+	want := normalizeTitle(videoTitleSuffix.ReplaceAllString(firstLine, ""))
+	if want == "" {
+		want = normalizeTitle(firstLine)
+	}
+	if want != "" {
+		for idx := range l.TitleTable {
+			t := &l.TitleTable[idx]
+			tMain := decodeUTF16Z(t.TitleName[:])
+			tSub := decodeUTF16Z(t.Subtitle[:])
+			full := strings.TrimSpace(tMain + " " + tSub)
+			if normalizeTitle(full) == want || normalizeTitle(tMain) == want {
+				return t.ID
+			}
+		}
+	}
+
+	return 0
+}
+
 func (l *List) MakeVideoTable() {
 	l.Header.VideoTableOffset = l.GetCurrentSize()
 
@@ -63,18 +146,18 @@ func (l *List) MakeVideoTable() {
 		var length int
 		var videoType uint8
 		var dateAdded time.Time
+		var vGameID string
 
-		err = rows.Scan(&id, &queriedTitle, &length, &videoType, &dateAdded)
+		err = rows.Scan(&id, &queriedTitle, &length, &videoType, &dateAdded, &vGameID)
 		common.CheckError(err)
 
 		queriedTitle = strings.TrimSpace(queriedTitle)
-		var title [123]uint16
+		var title [102]uint16
 		tempTitle := utf16.Encode([]rune(queriedTitle))
 		copy(title[:], tempTitle)
 
-		// A new video is one that is less than 5 days old
 		fiveDaysAfterAdded := dateAdded.AddDate(0, 0, 5)
-		isNew := 0
+		isNew := uint8(0)
 		if time.Now().Before(fiveDaysAfterAdded) {
 			isNew = 1
 		}
@@ -82,13 +165,13 @@ func (l *List) MakeVideoTable() {
 		l.VideoTable = append(l.VideoTable, VideoTable{
 			ID:          uint32(id),
 			VideoLength: uint16(length),
-			TitleID:     0,
-			VideoType:   uint8(videoType),
+			TitleID:     l.resolveVideoTitleID(vGameID, queriedTitle),
+			VideoType:   videoType,
 			Unknown:     [14]byte{},
 			Unknown2:    0,
 			RatingID:    9,
 			Unknown3:    1,
-			IsNew:       uint8(isNew),
+			IsNew:       isNew,
 			VideoIndex:  uint8(index),
 			Unknown4:    [2]byte{222, 222},
 			Title:       title,
@@ -111,8 +194,9 @@ func (l *List) MakeNewVideoTable() {
 		var queriedTitle string
 		var length int
 		var videoType uint8
+		var vGameID string
 
-		err = rows.Scan(&id, &queriedTitle, &length, &videoType, nil)
+		err = rows.Scan(&id, &queriedTitle, &length, &videoType, nil, &vGameID)
 		common.CheckError(err)
 
 		queriedTitle = strings.TrimSpace(queriedTitle)
@@ -123,8 +207,8 @@ func (l *List) MakeNewVideoTable() {
 		l.NewVideoTable = append(l.NewVideoTable, NewVideoTable{
 			ID:          uint32(id),
 			VideoLength: uint16(length),
-			TitleID:     0,
-			VideoType:   uint8(videoType),
+			TitleID:     l.resolveVideoTitleID(vGameID, queriedTitle),
+			VideoType:   videoType,
 			Unknown:     [14]byte{},
 			Unknown2:    0,
 			RatingID:    9,
@@ -148,8 +232,9 @@ func (l *List) MakePopularVideoTable() {
 		var queriedTitle string
 		var length int
 		var videoType uint8
+		var vGameID string
 
-		err = rows.Scan(&id, &queriedTitle, &length, &videoType, nil)
+		err = rows.Scan(&id, &queriedTitle, &length, &videoType, nil, &vGameID)
 		common.CheckError(err)
 
 		queriedTitle = strings.TrimSpace(queriedTitle)
@@ -160,8 +245,8 @@ func (l *List) MakePopularVideoTable() {
 		l.PopularVideosTable = append(l.PopularVideosTable, PopularVideosTable{
 			ID:          uint32(id),
 			VideoLength: uint16(length),
-			TitleID:     0,
-			VideoType:   uint8(videoType),
+			TitleID:     l.resolveVideoTitleID(vGameID, queriedTitle),
+			VideoType:   videoType,
 			RatingID:    9,
 			Unknown:     1,
 			VideoRank:   1,
