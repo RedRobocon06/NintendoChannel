@@ -508,7 +508,7 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 				demos = MatchDemos(l.region, id, fullTitle)
 			}
 
-			var videos []info.VideoTable
+			videos := l.MatchVideos(game.ID, fullTitle)
 			if len(videos) > 0 {
 				l.TitleTable[len(l.TitleTable)-1].OtherFlags |= 2
 			}
