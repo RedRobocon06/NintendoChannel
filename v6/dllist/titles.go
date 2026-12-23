@@ -1,7 +1,6 @@
 package dllist
 
 import (
-	"NintendoChannel/common"
 	"NintendoChannel/constants"
 	"NintendoChannel/gametdb"
 	"NintendoChannel/v6/info"
@@ -64,20 +63,171 @@ type TitleTable struct {
 	ShortTitle                 [31]uint16
 }
 
+type resolvedCompany struct {
+	Code string
+	Name string
+	ID   uint32
+}
+
+var activeCompanies []resolvedCompany
+
+func normCompanyName(s string) string {
+	low := strings.ToLower(strings.TrimSpace(s))
+	var b strings.Builder
+	for _, r := range low {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
+}
+
+func canonicalPublisher(raw string) string {
+	n := normCompanyName(raw)
+	aliases := map[string]string{
+		"505games": "505 Games",
+		"505gamestreet": "505 Games",
+		"thegamefactory": "The Game Factory",
+		"gamefactory": "The Game Factory",
+		"jaleco": "JALECO",
+		"jalecoentertainment": "JALECO",
+		"jalecojalecoentertainment": "JALECO",
+		"marvelousentertainment": "Marvelous Entertainment, USA Inc.",
+		"marvelousentertainmentvicto": "Marvelous Entertainment, USA Inc.",
+		"marvelousentertainmentvictor": "Marvelous Entertainment, USA Inc.",
+		"marvelousinteractive": "Marvelous Entertainment, USA Inc.",
+		"namcobandaigames": "Namco Bandai",
+		"namcobandai": "Namco Bandai",
+		"namco": "Namco Bandai",
+		"bandai": "Namco Bandai",
+		"nbgi": "Namco Bandai",
+		"sega": "SEGA",
+		"snkplaymore": "SNK PLAYMORE USA",
+		"snk": "SNK PLAYMORE USA",
+		"squareenix": "Square Enix",
+		"enix": "Square Enix",
+		"square": "Square Enix",
+		"warnerbrosinteractiveentertainment": "WB Games",
+		"warnerbros": "WB Games",
+		"wbgames": "WB Games",
+		"dkgames": "DK-Games",
+		"frontier": "Frontier Developments Ltd.",
+		"southpeakgames": "Southpeak Games",
+		"twotribes": "Two Tribes",
+	}
+	if target, ok := aliases[n]; ok {
+		return target
+	}
+	for k, target := range aliases {
+		if len(k) >= 4 && strings.Contains(n, k) {
+			return target
+		}
+	}
+	return raw
+}
+
+func buildResolvedCompanies() []resolvedCompany {
+	codeByNorm := make(map[string]string)
+	for _, c := range gametdb.WiiTDB.Companies.Companies {
+		codeByNorm[normCompanyName(c.Name)] = c.Code
+	}
+	codeByNorm["nintendo"] = "01"
+	codeByNorm["capcom"] = "08"
+	codeByNorm["konami"] = "A4"
+	codeByNorm["sega"] = "8P"
+	codeByNorm["ubisoft"] = "41"
+	codeByNorm["electronicarts"] = "69"
+	codeByNorm["activision"] = "52"
+	codeByNorm["activisionblizzard"] = "52"
+	codeByNorm["thq"] = "78"
+	codeByNorm["squareenix"] = "GD"
+	codeByNorm["namcobandai"] = "AF"
+	codeByNorm["atari"] = "70"
+	codeByNorm["midway"] = "5D"
+	codeByNorm["lucasarts"] = "64"
+	codeByNorm["disneyinteractivestudios"] = "4Q"
+	codeByNorm["wbgames"] = "WR"
+	codeByNorm["bethesdasoftworks"] = "4Z"
+	codeByNorm["taketwointeractivegametek"] = "54"
+	codeByNorm["2kgames"] = "54"
+	codeByNorm["2ksports"] = "54"
+	codeByNorm["2kplay"] = "54"
+	codeByNorm["505games"] = "GT"
+	codeByNorm["majescoentertainment"] = "5G"
+	codeByNorm["d3publisher"] = "5Z"
+	codeByNorm["deepsilver"] = "KM"
+	codeByNorm["xseedgames"] = "XS"
+	codeByNorm["nisamerica"] = "CB"
+	codeByNorm["atlususainc"] = "EB"
+	codeByNorm["tecmo"] = "9B"
+	codeByNorm["koeicorporation"] = "C8"
+	codeByNorm["tecmokoeigamescoltd"] = "C8"
+	codeByNorm["hudsonentertainmentinc"] = "18"
+	codeByNorm["taito"] = "C0"
+	codeByNorm["snkplaymoreusa"] = "7N"
+	codeByNorm["natsumeinc"] = "E9"
+	codeByNorm["marvelousentertainmentusainc"] = "99"
+	codeByNorm["popcapgamesinc"] = "4Z"
+	codeByNorm["gameloft"] = "VN"
+	codeByNorm["telltalegames"] = "TT"
+	codeByNorm["wayforward"] = "WF"
+	codeByNorm["nicalisinc"] = "NC"
+	codeByNorm["shinenmultimedia"] = "SM"
+	codeByNorm["2dboy"] = "2D"
+
+	var names []string
+	if raw, err := os.ReadFile("publishers.txt"); err == nil {
+		for _, line := range strings.Split(string(raw), "\n") {
+			if idx := strings.Index(line, "#"); idx != -1 {
+				line = line[:idx]
+			}
+			name := strings.TrimSpace(line)
+			if name != "" {
+				names = append(names, name)
+			}
+		}
+	} else {
+		for _, c := range gametdb.WiiTDB.Companies.Companies {
+			names = append(names, strings.TrimSpace(c.Name))
+		}
+	}
+
+	slices.SortFunc(names, func(a, b string) int {
+		la, lb := strings.ToLower(a), strings.ToLower(b)
+		if la != lb {
+			return strings.Compare(la, lb)
+		}
+		return strings.Compare(a, b)
+	})
+
+	var out []resolvedCompany
+	for i, name := range names {
+		code := codeByNorm[normCompanyName(name)]
+		var id uint32
+		if len(code) == 2 {
+			if parsed, err := strconv.ParseUint(hex.EncodeToString([]byte(code)), 16, 32); err == nil {
+				id = uint32(parsed)
+			}
+		}
+		if id == 0 {
+			id = uint32(0x8000 + i)
+		}
+		out = append(out, resolvedCompany{Code: code, Name: name, ID: id})
+	}
+	return out
+}
+
 func (l *List) MakeCompaniesTable() {
 	l.Header.CompanyTableOffset = l.GetCurrentSize()
+	activeCompanies = buildResolvedCompanies()
 
-	// Only the Wii XML contains company data
-	for _, company := range gametdb.WiiTDB.Companies.Companies {
-		companyID, err := strconv.ParseUint(hex.EncodeToString([]byte(company.Code)), 16, 32)
-		common.CheckError(err)
-
+	for _, company := range activeCompanies {
 		var finalDeveloperName [31]uint16
 		developerName := utf16.Encode([]rune(company.Name))
-		copy(finalDeveloperName[:], developerName)
+		copy(finalDeveloperName[:30], developerName)
 
 		table := CompanyTable{
-			CompanyID:     uint32(companyID),
+			CompanyID:     company.ID,
 			DeveloperName: finalDeveloperName,
 			PublisherName: finalDeveloperName,
 		}
@@ -358,7 +508,7 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 				demos = MatchDemos(l.region, id, fullTitle)
 			}
 
-			videos := l.MatchVideos(game.ID, fullTitle)
+			var videos []info.VideoTable
 			if len(videos) > 0 {
 				l.TitleTable[len(l.TitleTable)-1].OtherFlags |= 2
 			}
@@ -394,32 +544,39 @@ func GetRatingID(rating gametdb.Rating, titleType constants.TitleType) uint8 {
 }
 
 func (l *List) GetCompany(game *gametdb.Game) (uint32, uint32) {
-	isDiscGame := false
-	companyID := ""
-	// This first method of retrieving the company is the most accurate. However, it only works with disc games.
-	if len(game.ID) != 4 {
-		isDiscGame = true
-		companyID = game.ID[4:]
+	if len(activeCompanies) == 0 {
+		activeCompanies = buildResolvedCompanies()
+	}
+	nintendoIdx := 0
+	for i, c := range activeCompanies {
+		if strings.EqualFold(c.Name, "Nintendo") {
+			nintendoIdx = i
+			break
+		}
 	}
 
-	for i, company := range gametdb.WiiTDB.Companies.Companies {
-		if isDiscGame {
-			if companyID == company.Code {
-				intCompanyID, err := strconv.ParseUint(hex.EncodeToString([]byte(company.Code)), 16, 32)
-				common.CheckError(err)
-				return l.Header.CompanyTableOffset + (128 * uint32(i)), uint32(intCompanyID)
-			}
-		} else {
-			if strings.Contains(game.Publisher, company.Name) {
-				intcompanyID, err := strconv.ParseUint(hex.EncodeToString([]byte(company.Code)), 16, 32)
-				common.CheckError(err)
-
-				return l.Header.CompanyTableOffset + (128 * uint32(i)), uint32(intcompanyID)
+	if len(game.ID) >= 6 {
+		code := strings.ToUpper(game.ID[4:6])
+		for i, company := range activeCompanies {
+			if company.Code != "" && strings.EqualFold(code, company.Code) {
+				return l.Header.CompanyTableOffset + (128 * uint32(i)), company.ID
 			}
 		}
 	}
 
-	// If all fails, default to Nintendo
+	pubNorm := normCompanyName(canonicalPublisher(game.Publisher))
+	if pubNorm != "" {
+		for i, company := range activeCompanies {
+			cNorm := normCompanyName(company.Name)
+			if cNorm != "" && (pubNorm == cNorm || strings.Contains(pubNorm, cNorm) || strings.Contains(cNorm, pubNorm)) {
+				return l.Header.CompanyTableOffset + (128 * uint32(i)), company.ID
+			}
+		}
+	}
+
+	if len(activeCompanies) > 0 {
+		return l.Header.CompanyTableOffset + (128 * uint32(nintendoIdx)), activeCompanies[nintendoIdx].ID
+	}
 	return l.Header.CompanyTableOffset, 12337
 }
 
