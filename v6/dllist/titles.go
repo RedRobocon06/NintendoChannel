@@ -6,6 +6,7 @@ import (
 	"NintendoChannel/v6/info"
 	"encoding/binary"
 	"encoding/hex"
+	"encoding/xml"
 	"hash/crc32"
 	"math"
 	"slices"
@@ -176,14 +177,16 @@ func buildResolvedCompanies() []resolvedCompany {
 	codeByNorm["2dboy"] = "2D"
 
 	var names []string
-	if raw, err := os.ReadFile("publishers.txt"); err == nil {
-		for _, line := range strings.Split(string(raw), "\n") {
-			if idx := strings.Index(line, "#"); idx != -1 {
-				line = line[:idx]
-			}
-			name := strings.TrimSpace(line)
-			if name != "" {
-				names = append(names, name)
+	if raw, err := os.ReadFile("v6/info/publishers.xml"); err == nil {
+		var doc struct {
+			Publishers []string `xml:"publisher"`
+		}
+		if xml.Unmarshal(raw, &doc) == nil {
+			for _, line := range doc.Publishers {
+				name := strings.TrimSpace(line)
+				if name != "" {
+					names = append(names, name)
+				}
 			}
 		}
 	} else {
@@ -297,19 +300,23 @@ var (
 
 func loadBlacklist() {
 	blacklistIDs = make(map[string]bool)
-	data, err := os.ReadFile("blacklist.txt")
+	data, err := os.ReadFile("v6/info/blacklist.xml")
 	if err != nil {
 		return
 	}
-	for _, raw := range strings.Split(string(data), "\n") {
-		if idx := strings.Index(raw, "#"); idx != -1 {
-			raw = raw[:idx]
+	var doc struct {
+		Games []struct {
+			ID string `xml:"id,attr"`
+		} `xml:"game"`
+	}
+	if xml.Unmarshal(data, &doc) != nil {
+		return
+	}
+	for _, g := range doc.Games {
+		line := strings.ToUpper(strings.TrimSpace(g.ID))
+		if line != "" {
+			blacklistIDs[line] = true
 		}
-		line := strings.ToUpper(strings.TrimSpace(raw))
-		if line == "" || strings.HasPrefix(line, "#") {
-			continue
-		}
-		blacklistIDs[line] = true
 	}
 }
 
