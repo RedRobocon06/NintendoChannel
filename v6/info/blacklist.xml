@@ -1,0 +1,333 @@
+<Blacklist>
+    <game id="007E01" title="Auto Erase Disc (USA) (EN)" />
+    <game id="091E00" title="Movie-Ch Install Disc Ver. A (USA) (EN,FR,ES)" />
+    <game id="410E01" title="Wii Back Up Disc Ver. 1.31 (USA) (EN)" />
+    <game id="413E01" title="DiscUpdate Disc (WiiMenu 3.0U) (USA) (EN)" />
+    <game id="A22E" title="WarioWare: Touched! (Demo) (USA) (EN)" />
+    <game id="A22P" title="WarioWare: Touched! (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="A23E" title="Super Mario 64 DS (Demo) (USA) (EN)" />
+    <game id="A24E" title="Pokemon Dash (Demo) (USA) (EN)" />
+    <game id="A26E" title="Feel the Magic: XY-XX (Demo) (USA) (EN)" />
+    <game id="A29E" title="Pac-Pix (Demo) (USA) (EN)" />
+    <game id="A29P" title="PAC-PIX (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="A32E" title="Kirby: Canvas Curse (Demo) (USA) (EN)" />
+    <game id="A36E" title="Nintendogs (Demo) (USA) (EN)" />
+    <game id="A36J" title="Nintendogs (Demo) (Japan) (JA)" />
+    <game id="A36P" title="Nintendogs (Demo) (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="A39E" title="Mario Kart DS (Demo) (USA) (EN)" />
+    <game id="A39J" title="Mario Kart DS (Demo) (Japan) (JA)" />
+    <game id="A43E" title="Big Brain Academy (Demo) (USA) (EN)" />
+    <game id="A43P" title="Big Brain Academy (Demo) (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="A4EE" title="Relay Station (USA) (EN)" />
+    <game id="A55E" title="Pokemon Trozei! (Demo) (USA) (EN)" />
+    <game id="A57E" title="Pokemon Mystery Dungeon: Blue Rescue Team (Demo) (USA) (EN)" />
+    <game id="A57P" title="Pokémon Mystery Dungeon: Blue Rescue Team (Demo) (Europe) (EN)" />
+    <game id="A58E" title="Mario &amp; Luigi: Partners in Time (Demo) (USA) (EN)" />
+    <game id="A58P" title="Mario &amp; Luigi: Partners in Time (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="A59E" title="Castlevania: Dawn of Sorrow (Demo) (USA) (EN)" />
+    <game id="A63E" title="True Swing Golf (Demo) (USA) (EN)" />
+    <game id="A72E" title="Tetris DS (Demo) (USA) (EN)" />
+    <game id="A72J" title="Tetris DS (Demo) (Japan) (JA)" />
+    <game id="A76E" title="Metroid Prime: Hunters (Demo) (USA) (EN)" />
+    <game id="A85E" title="New Super Mario Bros. (Demo) (USA) (EN)" />
+    <game id="A95E" title="Naruto: Ninja Council 3 (Demo) (USA) (EN)" />
+    <game id="AAQE" title="Darkrai Distribution 2008 (USA) (EN)" />
+    <game id="AARE" title="Deoxys Distribution 2008 (USA) (EN)" />
+    <game id="AD4E" title="Nintendogs: Download-Relay Version (USA) (EN)" />
+    <game id="AD4P" title="Nintendogs Download Relay Version (Europe) (EN)" />
+    <game id="AD4U" title="Nintendogs Download-Relay Version (Europe) (EN)" />
+    <game id="AHWE" title="I am an Air Traffic Controller Airport Hero Hawaii Update (USA) (EN)" />
+    <game id="AM3P" title="Mario Kart DS (Demo) (Europe) (EN)" />
+    <game id="AM4E" title="Animal Crossing: Wild World: Relay Version (USA) (EN)" />
+    <game id="AMFE" title="Metroid Prime Hunters: First Hunt (USA) (EN)" />
+    <game id="AMFP" title="Metroid Prime Hunters: First Hunt (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="ANUE" title="Miitopia - Casting Call (USA) (EN)" />
+    <game id="ANUP" title="Miitopia: Casting Call (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="AX9E" title="Style Savvy: Trendsetters - Fashion Contest Demo (USA) (EN)" />
+    <game id="AZDE" title="The Legend of Zelda: Twilight Princess: Preview Trailer (USA) (EN)" />
+    <game id="BABE" title="Mario Party Star Rush Party Guest Edition (USA) (EN)" />
+    <game id="BB4E" title="Kirby Battle Royale Demo (USA) (EN)" />
+    <game id="BB4P" title="Kirby Battle Royale Demo (Europe) (EN)" />
+    <game id="BBUX" title="Beyblade: Metal Fusion (Toys'R'Us Exclusive) (USA) (EN)" />
+    <game id="BBUY" title="Beyblade: Metal Fusion (Collector's Edition) (USA) (EN,FR,ES)" />
+    <game id="BBUZ" title="Beyblade: Metal Fusion (Walmart Exclusive) (USA) (EN,FR,ES)" />
+    <game id="BC4E" title="SAMURAI WARRIORS: Chronicles 3 Update Ver. 1.0.2 (USA) (EN)" />
+    <game id="BRZW" title="Beyblade: Metal Masters (Best Buy Exclusive) (USA) (EN,FR,ES)" />
+    <game id="BRZX" title="Beyblade: Metal Masters (Collector's Edition) (USA) (EN,FR,ES)" />
+    <game id="BRZY" title="Beyblade: Metal Masters (Target Exclusive) (USA) (EN,FR,ES)" />
+    <game id="BRZZ" title="Beyblade: Metal Masters (Toys'R'Us Exclusive) (USA) (EN,FR,ES)" />
+    <game id="BXVE" title="Monster Hunter Generations Special Demo (USA) (EN)" />
+    <game id="CM7E" title="Mystery Case Files: MillionHeir (Demo) (USA) (EN)" />
+    <game id="D2SE18" title="Deca Sports 2 (Demo) (USA) (EN)" />
+    <game id="D3DE18" title="Deca Sports 3 (Demo) (USA) (EN)" />
+    <game id="DAVE01" title="Mystery Case Files: The Malgrave Incident (Demo) (USA) (EN)" />
+    <game id="DAXE01" title="The Legend of Zelda: Skyward Sword (Demo) (USA) (EN)" />
+    <game id="DAXP01" title="The Legend of Zelda: Skyward Sword (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="DBBE18" title="Beyblade: Metal Fusion: Battle Fortress (Demo) (USA) (EN)" />
+    <game id="DBKE69" title="Boom Blox (Demo) (USA) (EN)" />
+    <game id="DBKP69" title="Boom Blox (Demo) (Europe) (EN)" />
+    <game id="DCAE18" title="Calling (Demo) (USA) (EN)" />
+    <game id="DCHEAF" title="We Cheer (Demo) (USA) (EN)" />
+    <game id="DHKE18" title="Help Wanted (Demo) (USA) (EN)" />
+    <game id="DK6E18" title="Marble Saga: Kororinpa (Demo) (USA) (EN)" />
+    <game id="DMDE" title="Nintendo DSi XL Demo Video Volume 2 (USA) (EN)" />
+    <game id="DMEE" title="Nintendo DSi XL Demo Video (USA) (EN)" />
+    <game id="DMHE08" title="Monster Hunter Tri (Demo) (USA) (EN)" />
+    <game id="DMHJ08" title="Monster Hunter 3 tri- (Taikenban) (Japan) (JA)" />
+    <game id="DPIE18" title="Oops! Prank Party (Demo) (USA) (EN)" />
+    <game id="DRME18" title="Rooms: The Main Building (Demo) (USA) (EN)" />
+    <game id="DSFE7U" title="Muramasa: The Demon Blade (Demo) (USA) (EN)" />
+    <game id="DXSE18" title="Deca Sports (Demo) (USA) (EN)" />
+    <game id="DZDE01" title="The Legend of Zelda: Twilight Princess (Demo) (USA) (EN)" />
+    <game id="DZDP01" title="The Legend of Zelda: Twilight Princess (Demo) (Europe) (EN)" />
+    <game id="HAKE" title="User Agreements (USA) (EN,FR,ES)" />
+    <game id="HALE" title="Region Select (USA) (EN)" />
+    <game id="HALJ" title="Region Select (Japan) (JA)" />
+    <game id="HALK" title="Region Select (Korea) (KO)" />
+    <game id="HALP" title="Region Select (Europe) (EN)" />
+    <game id="HAWE" title="Metroid Prime 3 Preview Channel (USA) (EN)" />
+    <game id="HAWP" title="Metroid Prime 3 Preview Channel (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="HCGE" title="Wii + Internet (USA) (EN,FR,ES)" />
+    <game id="HCGJ" title="Wii + Internet (Japan) (JA)" />
+    <game id="HCGP" title="Wii &amp; the Internet (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="HCGX" title="Wii &amp; the Internet (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="HCSE" title="Wii U Transfer Tool (USA) (EN)" />
+    <game id="HCSJ" title="Wii U Transfer Tool (Japan) (JA)" />
+    <game id="HCSP" title="Wii U Transfer Tool (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="HCTE" title="Wii System Transfer (USA) (EN)" />
+    <game id="HCTJ" title="Wii System Transfer (Japan) (JA)" />
+    <game id="HCTP" title="Wii System Transfer (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="HCUE" title="Wii Menu Electronic Manual (USA) (EN)" />
+    <game id="HCUJ" title="Wii Menu Electronic Manual (Japan) (JA)" />
+    <game id="HCUP" title="Wii Menu Electronic Manual (Europe) (EN)" />
+    <game id="HCYE" title="Wii Menu Electronic Manual (Wii Mini) (USA) (EN)" />
+    <game id="HCYP" title="Wii Menu Electronic Manual (Wii Mini) (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="HDME" title="Dr. Mario Online Rx (Beta) (USA) (EN)" />
+    <game id="HMEE" title="StreetPass Mii Plaza Ver. 5.0 (USA) (EN)" />
+    <game id="J2ME" title="Monster Hunter Generations Ultimate Save Transfer App (USA) (EN)" />
+    <game id="JA5E" title="Metroid Prime: Federation Force Blast Ball Update (USA) (EN)" />
+    <game id="JC9E" title="Ambassador Certificate (USA) (EN)" />
+    <game id="JKPE" title="Go! Go! Kokopolo 3D Update Ver. 1.1 (USA) (EN)" />
+    <game id="JKPP" title="Go! Go! Kokopolo 3D: Update Ver. 1.1 (Europe) (EN)" />
+    <game id="JMUE" title="Monster Hunter 3 Ultimate Data Transfer Program (USA) (EN)" />
+    <game id="JMUP" title="Monster Hunter 3 Ultimate Data Transfer Program (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="KABE" title="Stickman Super Athletics Update Ver. 1.1 (USA) (EN)" />
+    <game id="KALE" title="The Legend of Zelda: Tri Force Heroes Demo (USA) (EN)" />
+    <game id="KALP" title="The Legend of Zelda: Tri Force Heroes Demo (Europe) (EN)" />
+    <game id="KASE" title="ASH Update Ver. 1.1 (USA) (EN)" />
+    <game id="KEQE" title="Elliot Quest Update Ver. 1.4 (USA) (EN)" />
+    <game id="KFGE" title="Monster Hunter 4 Ultimate Special Demo (USA) (EN)" />
+    <game id="KFGP" title="Monster Hunter 4 Ultimate Special Demo (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="KFXE" title="Mysterious Stars 3D: A Fairy Tale Update Version 1.1.0 (USA) (EN)" />
+    <game id="KGBE" title="Azure Striker GUNVOLT 2 Update Ver. 1.2 (USA) (EN)" />
+    <game id="KHSE" title="BRAVELY SECOND: END LAYER DEMO (USA) (EN)" />
+    <game id="KHSZ" title="Bravely Second: End Layer Demo (Europe) (EN)" />
+    <game id="KMJE" title="The Legend of Dark Witch 2 Update Ver. 1.2 (USA) (EN)" />
+    <game id="KTTE" title="Titan Attacks! Update Ver. 1.1 (USA) (EN)" />
+    <game id="KZVE" title="Blaster Master Zero Update Ver. 1.4.1 (USA) (EN)" />
+    <game id="KZZE" title="MONSTER HUNTER STORIES Demo (USA) (EN)" />
+    <game id="KZZP" title="Monster Hunter Stories Demo (Europe) (EN)" />
+    <game id="LPCE" title="Link-a-Pix Color Update Ver. 1.01 (USA) (EN)" />
+    <game id="NXCE" title="Super Smash Bros. Special Demo Version (USA) (EN)" />
+    <game id="NXCP" title="Super Smash Bros. Special Demo Version (Europe) (EN,FR,DE,ES,IT,NL,PT)" />
+    <game id="R38X78" title="Marvel Super Hero Squad (Walmart) (USA) (EN)" />
+    <game id="RAAE01" title="Wii Startup Disc (USA) (EN,FR,ES)" />
+    <game id="RFNE" title="Wii Fit Channel (USA) (EN,FR,ES)" />
+    <game id="RFNJ" title="Wii Fit Channel (Japan) (JA)" />
+    <game id="RFNK" title="Wii Fit Channel (Korea) (KO)" />
+    <game id="RFNP" title="Wii Fit Channel (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="RFNW" title="Wii Fit Channel (Taiwan) (ZHTW)" />
+    <game id="RFPE" title="Wii Fit Plus Channel (USA) (EN,FR,ES)" />
+    <game id="RFPJ" title="Wii Fit Plus Channel (Japan) (JA)" />
+    <game id="RFPK" title="Wii Fit Plus Channel (Korea) (KO)" />
+    <game id="RFPP" title="Wii Fit Plus Channel (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="RGWE" title="Rabbids Channel (USA) (EN,FR,ES)" />
+    <game id="RGWJ" title="Rabbids Channel (Japan) (JA)" />
+    <game id="RGWP" title="Rabbids Channel (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="RGWX" title="Rabbids Channel (Europe) (EN,FR,DE,ES,IT,NL,SE,DK,NO)" />
+    <game id="RMCE" title="Mario Kart Channel (USA) (EN,FR,ES)" />
+    <game id="RMCJ" title="Mario Kart Channel (Japan) (JA)" />
+    <game id="RMCK" title="Mario Kart Channel (Korea) (KO)" />
+    <game id="RMCP" title="Mario Kart Channel (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="RU5Y4Q" title="The Princess and the Frog (Riverboat Jazz Edition) (USA) (EN)" />
+    <game id="RUHX52" title="Bakugan: Battle Brawlers (Toys R Us) (USA) (EN)" />
+    <game id="S2IZ8P" title="Iron Man 2 (Walmart) (USA) (EN)" />
+    <game id="SD2Y41" title="Just Dance 2 (Best Buy Edition) (USA) (EN)" />
+    <game id="SDUX41" title="The Smurfs: Dance Party (Toys R Us) (USA) (EN)" />
+    <game id="SEPZ41" title="The Black Eyed Peas Experience (Limited Edition) (USA) (EN)" />
+    <game id="SJDY41" title="Just Dance 3 (Best Buy) (USA) (EN)" />
+    <game id="SJDZ41" title="Just Dance 3 (Target Exclusive Edition) (USA) (EN)" />
+    <game id="SKUZ78" title="Kung Fu Panda 2 (Exclusive) (USA) (EN,FR)" />
+    <game id="SLAZ78" title="The Last Airbender (Toys R Us) (USA) (EN)" />
+    <game id="SMOX41" title="Michael Jackson: The Experience (Walmart) (USA) (EN)" />
+    <game id="SNTEXN" title="Netflix Instant Streaming Disc (USA) (EN)" />
+    <game id="STRX4Q" title="Tron: Evolution: Battle Grids (Championship Edition) (USA) (EN)" />
+    <game id="STSZ4Q" title="Toy Story 3 (Toy Box Special Edition) (USA) (EN)" />
+    <game id="WDPE" title="Dr. Mario Online Rx - Friend Battle (USA) (EN)" />
+    <game id="XH2E" title="Cave Story (Demo) (USA) (EN)" />
+    <game id="XH2P" title="Cave Story (Demo) (Europe) (EN)" />
+    <game id="XH3E" title="Frobot (Demo) (USA) (EN)" />
+    <game id="XH4E" title="Max and the Magic Marker (Demo) (USA) (EN)" />
+    <game id="XH5E" title="Ayim And Yet It Moves (Demo) (USA) (EN)" />
+    <game id="XH6E" title="Robox (Demo) (USA) (EN)" />
+    <game id="XH6P" title="Robox (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="XH7E" title="Lit (Demo) (USA) (EN)" />
+    <game id="XH7P" title="Lit (Demo) (Europe) (EN)" />
+    <game id="XH8E" title="Lead the Meerkats (Demo) (USA) (EN)" />
+    <game id="XH8P" title="Lead the Meerkats (Demo) (Europe) (EN)" />
+    <game id="XHAE" title="Pokémon Rumble (Demo) (USA) (EN)" />
+    <game id="XHAP" title="Pokémon Rumble (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="XHDE" title="NyxQuest: Kindred Spirits (Demo) (USA) (EN)" />
+    <game id="XHDP" title="NyxQuest: Kindred Spirits (Demo) (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="XHEE" title="BIT.TRIP BEAT (Demo) (USA) (EN)" />
+    <game id="XHEJ" title="Bit. Trip Beat (Japan) (JA)" />
+    <game id="XHEP" title="BIT.TRIP BEAT (Demo) (Europe) (EN)" />
+    <game id="XHFE" title="World of Goo (Demo) (USA) (EN)" />
+    <game id="XHFP" title="World of Goo (Demo) (Europe) (EN)" />
+    <game id="XHIE" title="Fluidity (Demo) (USA) (EN)" />
+    <game id="XHJE" title="Thruspace (Demo) (USA) (EN)" />
+    <game id="XHJP" title="Thruspace (Demo) (Europe) (EN)" />
+    <game id="XHKE" title="Dive: The Medes Islands Secret (Demo) (USA) (EN)" />
+    <game id="XHKP" title="Dive: The Medes Islands Secret (Demo) (Europe) (EN)" />
+    <game id="XHLE" title="Jett Rocket (Demo) (USA) (EN)" />
+    <game id="XHLP" title="Jett Rocket (Demo) (Europe) (EN)" />
+    <game id="XHME" title="Art of Balance (Demo) (USA) (EN)" />
+    <game id="XHMP" title="Art of Balance (Demo) (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="XHNP" title="Chronos Twins DX (Demo) (Europe)" />
+    <game id="XHOP" title="Art of Balance (Demo) (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="XHQE" title="Zombie Panic (Demo) (USA) (EN)" />
+    <game id="XHRE" title="Furry Legends (Demo) (USA) (EN)" />
+    <game id="XHRP" title="Furry Legends (Demo) (Europe) (EN)" />
+    <game id="XHVE" title="BIT.TRIP CORE (Demo) (USA) (EN)" />
+    <game id="XHVP" title="BIT.TRIP CORE (Demo) (Europe) (EN)" />
+    <game id="XHWE" title="BIT.TRIP VOID (Demo) (USA) (EN)" />
+    <game id="XHWP" title="BIT.TRIP VOID (Demo) (Europe) (EN)" />
+    <game id="XHXE" title="BIT.TRIP RUNNER (Demo) (USA) (EN)" />
+    <game id="XHXP" title="BIT.TRIP RUNNER (Demo) (Europe) (EN)" />
+    <game id="XHZE" title="Chronos Twins DX (Demo) (USA) (EN)" />
+    <game id="XHZP" title="Chronos Twins DX (Demo) (Europe) (EN)" />
+    <game id="XI2E" title="Kyotokei (Demo) (USA) (EN)" />
+    <game id="XI2P" title="Kyotokei (Demo) (Europe) (EN)" />
+    <game id="XI7E" title="Liight (Demo) (USA) (EN)" />
+    <game id="XI8E" title="Jam City (Demo) (USA) (EN)" />
+    <game id="XI8P" title="Jam City (Demo) (Europe) (EN)" />
+    <game id="XIAE" title="Lilt Line (Demo) (USA) (EN)" />
+    <game id="XIAP" title="Lilt Line (Demo) (Europe) (EN)" />
+    <game id="XIBE" title="Fish 'em All (Demo) (USA) (EN)" />
+    <game id="XIBP" title="Fish em All (Demo) (Europe) (EN)" />
+    <game id="XICE" title="Gods vs Humans (Demo) (USA) (EN,FR,ES)" />
+    <game id="XICP" title="Gods vs Humans (Demo) (Europe) (EN)" />
+    <game id="XIDE" title="Racers Islands Crazy Racers (Demo) (USA) (EN)" />
+    <game id="XIDP" title="Racers Islands Crazy Racers (Demo) (Europe) (EN)" />
+    <game id="XIEE" title="chick chick BOOM (Demo) (USA) (EN)" />
+    <game id="XIEP" title="chick chick BOOM (Demo) (Europe) (EN,FR,ES,IT)" />
+    <game id="XIGE" title="Urbanix (Demo) (USA) (EN)" />
+    <game id="XIGP" title="Urbanix (Demo) (Europe) (EN)" />
+    <game id="XIHE" title="Gladiator (Demo) (USA) (EN)" />
+    <game id="XIHP" title="Gladiator (Demo) (Europe) (EN)" />
+    <game id="XIJE" title="Fast Racing League (Demo) (USA) (EN)" />
+    <game id="XIJP" title="FAST - Racing League (Demo) (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="XIKE" title="Monsteca Corral (Demo) (USA) (EN)" />
+    <game id="XIKP" title="Monsteca Corral (Demo) (Europe) (EN,FR,DE,ES)" />
+    <game id="XINE" title="Learning with the Pooyoos Episode 1 (Demo) (USA) (EN)" />
+    <game id="XINP" title="Learning with the Pooyoos Episode 1 (Demo) (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="XIOE" title="Learning with the Pooyoos Episode 2 (Demo) (USA) (EN)" />
+    <game id="XIOP" title="Learning with the Pooyoos Episode 2 (Demo) (Europe) (EN)" />
+    <game id="XIPE" title="Learning with the Pooyoos Episode 3 (Demo) (USA) (EN)" />
+    <game id="XIPP" title="Learning with the Pooyoos Episode 3 (Demo) (Europe) (EN)" />
+    <game id="XIQE" title="Dart Rage (Demo) (USA) (EN)" />
+    <game id="XIRE" title="Pong Toss Pro (Demo) (USA) (EN)" />
+    <game id="XISE" title="BIT.TRIP FLUX (Demo) (USA) (EN)" />
+    <game id="XISP" title="BIT.TRIP FLUX (Demo) (Europe) (EN)" />
+    <game id="XITE" title="Fast Draw (Demo) (USA) (EN)" />
+    <game id="XITP" title="Fast Draw (Demo) (Europe) (EN)" />
+    <game id="XIUE" title="Soccer Bashi (Demo) (USA) (EN)" />
+    <game id="XIUP" title="Soccer Bashi (Demo) (Europe) (EN)" />
+    <game id="XIVE" title="Mix Superstar (Demo) (USA) (EN)" />
+    <game id="XIVP" title="Mix Superstar (Demo) (Europe) (EN)" />
+    <game id="XIWE" title="Horizon Riders (Demo) (USA) (EN)" />
+    <game id="XIZE" title="3D Pixel Racing (Demo) (USA) (EN)" />
+    <game id="XIZP" title="3D Pixel Racing (Demo) (Europe) (EN)" />
+    <game id="XJDE" title="MotoHeroz (Demo) (USA) (EN,FR,ES)" />
+    <game id="XJDP" title="MotoHeroz (Demo) (Europe)" />
+    <game id="XJEE" title="Aya and the Cubes of Light (Demo) (USA) (EN)" />
+    <game id="XJEP" title="Aya and the Cubes of Light (Demo) (Europe) (EN)" />
+    <game id="XJGE" title="Gnomz (Demo) (USA) (EN)" />
+    <game id="XJGP" title="Gnomz (Demo) (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="XJHE" title="Paint Splash (Demo) (USA) (EN)" />
+    <game id="XJHP" title="Paint Splash (Demo) (Europe)" />
+    <game id="XJIE" title="2 Fast 4 Gnomz (Demo) (USA) (EN)" />
+    <game id="XJIP" title="2 Fast 4 Gnomz (Demo) (Europe) (EN)" />
+    <game id="XJJE" title="Vampire Crystals (Demo) (USA) (EN,FR,ES)" />
+    <game id="XJJP" title="Vampire Crystals (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="XJSE" title="Karaoke Joysound (Demo) (USA) (EN)" />
+    <game id="Y23E" title="Pokemon: Diamond Version + Pokemon: Pearl Version (Demo) (USA) (EN)" />
+    <game id="Y28E" title="Yoshi's Island DS (Demo) (USA) (EN)" />
+    <game id="Y28P" title="Yoshi's Island DS (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="Y2JE" title="Wario: Master of Disguise (Demo) (USA) (EN)" />
+    <game id="Y2JP" title="Wario: Master of Disguise (Demo) (Europe) (EN)" />
+    <game id="Y2LE" title="Tenchu: Dark Secret (Demo) (USA) (EN)" />
+    <game id="Y2ME" title="Kirby: Squeak Squad (Demo) (USA) (EN)" />
+    <game id="Y2WE" title="Mario vs. Donkey Kong 2: March of the Minis (Demo) (USA) (EN)" />
+    <game id="Y2WP" title="Mario vs. Donkey Kong 2: March of the Minis (Demo) (Europe) (EN)" />
+    <game id="Y36E" title="Planet Puzzle League (Demo) (USA) (EN)" />
+    <game id="Y37E" title="Transformers Demo Card (USA) (EN)" />
+    <game id="Y44E" title="Manaphy Distribution 2007 (USA) (EN)" />
+    <game id="Y49E" title="Professor Layton and the Curious Village (Demo) (USA) (EN)" />
+    <game id="Y49P" title="Professor Layton and the Curious Village (Demo) (Europe) (EN)" />
+    <game id="Y4CE" title="The Legend of Zelda: Phantom Hourglass (Demo) (USA) (EN)" />
+    <game id="Y4CP" title="The Legend of Zelda: Phantom Hourglass (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="Y4GE" title="Brain Age 2: More Training in Minutes a Day! (Demo) (USA) (EN)" />
+    <game id="Y4IE" title="DK: Jungle Climber (Demo) (USA) (EN)" />
+    <game id="Y4UE" title="Pokemon Ranger: Shadows of Almia (Demo) (USA) (EN)" />
+    <game id="Y4UP" title="Pokémon Ranger: Shadows of Almia (Demo) (Europe) (EN)" />
+    <game id="Y4YE" title="Mario Party DS (Demo) (USA) (EN)" />
+    <game id="Y52E" title="Kirby Super Star Ultra (Demo) (USA) (EN)" />
+    <game id="Y54E" title="Rhythm Heaven (Demo) (USA) (EN)" />
+    <game id="Y56E" title="Guitar Hero: On Tour: Decades (Demo) (USA) (EN)" />
+    <game id="Y56X" title="Guitar Hero: On Tour: Decades (Demo) (Europe) (EN)" />
+    <game id="Y58E" title="Secret Key Distribution 2009 (USA) (EN)" />
+    <game id="Y5EE" title="Advance Wars: Days of Ruin (Demo) (USA) (EN)" />
+    <game id="Y5HE" title="Mario &amp; Sonic at the Olympic Games (Demo) (USA) (EN)" />
+    <game id="Y5JE" title="Ninja Gaiden: Dragon Sword (Demo) (USA) (EN)" />
+    <game id="Y5OE" title="Fossil Fighters (Demo) (USA) (EN)" />
+    <game id="Y5RE" title="Guitar Hero: On Tour (Demo) (USA) (EN)" />
+    <game id="Y5RP" title="Guitar Hero: On Tour (Demo) (Europe) (EN)" />
+    <game id="Y5RX" title="Guitar Hero: On Tour (Demo) (Europe) (FR,DE,ES,IT)" />
+    <game id="Y5SE" title="Glory of Heracles (Demo) (USA) (EN)" />
+    <game id="Y5TE" title="Carnival Games (Demo) (USA) (EN)" />
+    <game id="Y5UE" title="Trauma Center: Under the Knife 2 (Demo) (USA) (EN)" />
+    <game id="Y5VE" title="WALL-E (Demo) (USA) (EN)" />
+    <game id="Y5YE" title="The Legendary Starfy (Demo) (USA) (EN)" />
+    <game id="Y6DE" title="Dragonite Distribution 2008 (USA) (EN)" />
+    <game id="Y6FE" title="Personal Trainer: Cooking (Demo) (USA) (EN)" />
+    <game id="Y6OE" title="Shaymin-Regigigas Distribution 2009 (USA) (EN)" />
+    <game id="Y6PE" title="Mario &amp; Luigi: Bowser's Inside Story (Demo) (USA) (EN)" />
+    <game id="Y6PP" title="Mario &amp; Luigi: Bowser's Inside Story (Demo) (Europe) (EN)" />
+    <game id="Y6RE" title="Guitar Hero: On Tour: Modern Hits (Demo) (USA) (EN)" />
+    <game id="Y6SE" title="Pokemon Mystery Dungeon: Explorers of Sky (Demo) (USA) (EN)" />
+    <game id="Y6SP" title="Pokémon Mystery Dungeon: Explorers of Sky (Demo) (Europe) (EN)" />
+    <game id="Y6UE" title="Picross 3D (Demo) (USA) (EN)" />
+    <game id="Y6UP" title="Picross 3D (Demo) (Europe) (EN)" />
+    <game id="Y6XE" title="Arceus Distribution 2009 (USA) (EN)" />
+    <game id="Y6ZE" title="Professor Layton and the Diabolical Box (Demo) (USA) (EN)" />
+    <game id="Y73E" title="America's Test Kitchen: Let's Get Cooking (Demo) (USA) (EN)" />
+    <game id="Y7DE" title="Band Hero (Demo) (USA) (EN)" />
+    <game id="Y7GE" title="Style Savvy (Demo) (USA) (EN)" />
+    <game id="Y7SE" title="The Legend of Zelda: Spirit Tracks (Demo) (USA) (EN)" />
+    <game id="Y7SP" title="The Legend of Zelda: Spirit Tracks (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="Y82E" title="Secret Egg Distribution 2011 (USA) (EN)" />
+    <game id="Y83E" title="Best Buy Nintendo Zone Beacon (USA) (EN)" />
+    <game id="Y8CE" title="Celebi Distribution 2011 (USA) (EN)" />
+    <game id="Y8CP" title="Celebi Distribution 2011 (Europe) (EN)" />
+    <game id="Y8FE" title="Pokemon Ranger: Guardian Signs (Demo) (USA) (EN)" />
+    <game id="Y8LE" title="Golden Sun: Dark Dawn (Demo) (USA) (EN)" />
+    <game id="Y8LP" title="Golden Sun: Dark Dawn (Demo) (Europe) (EN,FR,DE,ES,IT)" />
+    <game id="Y8PE" title="Raikou-Entei-Suicune-Celebi Distribution 2011 (USA) (EN)" />
+    <game id="Y8SE" title="Ash's PIKACHU! Distribution 2011 (USA) (EN)" />
+    <game id="Y9HE" title="Meloetta Distribution 2013 (USA) (EN)" />
+    <game id="Y9OE" title="Shiny Dialga-Palkia-Giratina Distribution 2013 (USA) (EN)" />
+    <game id="Y9OP" title="Shiny Dialga-Palkia-Giratina Distribution 2013 (Europe) (EN)" />
+    <game id="Y9OZ" title="Shiny Dialga-Palkia-Giratina Distribution 2013 (Europe) (EN)" />
+    <game id="ZMDE" title="Nintendo MP3 Player (USA) (EN,FR,DE,ES,IT,NL)" />
+</Blacklist>
