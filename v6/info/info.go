@@ -170,7 +170,11 @@ func (i *Info) MakeInfo(fileID uint32, game *gametdb.Game, title, synopsis strin
 	i.WriteAll(temp, imageBuffer)
 
 	i.Header.PictureOffset = i.GetCurrentSize(imageBuffer)
-	i.WriteCoverArt(imageBuffer, titleType, region, game.ID)
+	coverType := titleType
+	if isWiiShopTitleType(i.Header.TitleType) {
+		coverType = i.Header.TitleType
+	}
+	i.WriteCoverArt(imageBuffer, coverType, region, game.ID)
 	i.WriteRatingImage(imageBuffer, region)
 	i.WriteRatingDescriptor(imageBuffer, region, ratingDescriptors)
 	i.WriteDemos(imageBuffer, demos)
