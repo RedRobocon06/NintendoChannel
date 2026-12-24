@@ -456,6 +456,13 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 			}
 
 			companyOffset, companyID := l.GetCompany(&game)
+			ratingID := GetRatingID(game.Rating, titleType)
+			descriptors := game.Rating.Descriptor
+			isDSFamily := defaultTitleType == constants.NintendoDS || defaultTitleType == constants.NintendoDSiWare
+			if isDSFamily && isDSiWareWithoutRating(game.ID, fullTitle) {
+				ratingID = 0
+				descriptors = nil
+			}
 			table := TitleTable{
 				ID:                         id,
 				TitleID:                    titleID,
@@ -465,7 +472,7 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 				ReleaseYear:                releaseYear,
 				ReleaseMonth:               releaseMonth,
 				ReleaseDay:                 releaseDay,
-				RatingID:                   GetRatingID(game.Rating, titleType),
+				RatingID:                   ratingID,
 				WithFriendsFemaleSecondRow: 0,
 				WithFriendsFemaleFirstRow:  0,
 				WithFriendsMaleSecondRow:   0,
@@ -505,9 +512,6 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 			i := info.Info{}
 			i.MakeHeader(id, titleID, game.Controllers.Players, companyID, table.TitleType, table.ReleaseYear, table.ReleaseMonth, table.ReleaseDay)
 			i.RatingID = table.RatingID
-			if defaultTitleType == constants.NintendoDSiWare && isDSiWareWithoutInfoRating(game.ID, fullTitle) {
-				i.RatingID = 0
-			}
 
 			// DS games that have a demo get a "DS Download Service" tab on their info page.
 			var demos []info.DemoTable
@@ -519,19 +523,23 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 			if len(videos) > 0 {
 				l.TitleTable[len(l.TitleTable)-1].OtherFlags |= 2
 			}
-			i.MakeInfo(id, &game, fullTitle, synopsis, l.region, l.language, defaultTitleType, game.Rating.Descriptor, recommendations, demos, videos)
+			i.MakeInfo(id, &game, fullTitle, synopsis, l.region, l.language, defaultTitleType, descriptors, recommendations, demos, videos)
 		}
 	}
 }
 
-func isDSiWareWithoutInfoRating(gameID, title string) bool {
+// isDSiWareWithoutRating reports whether a DSi app should be listed with no age rating.
+func isDSiWareWithoutRating(gameID, title string) bool {
 	lowerTitle := strings.ToLower(strings.TrimSpace(title))
-	if strings.Contains(lowerTitle, "nintendo dsi browser") || strings.Contains(lowerTitle, "flipnote studio") || strings.Contains(lowerTitle, "photo clock") {
-		return true
+	for _, name := range []string{"dsi shop", "dsi browser", "flipnote studio", "photo clock", "countdown calendar"} {
+		if strings.Contains(lowerTitle, name) {
+			return true
+		}
 	}
 	if len(gameID) >= 3 {
-		prefix := strings.ToUpper(gameID[:3])
-		if prefix == "HNG" || prefix == "KGU" || prefix == "KPC" {
+		// HNF: DSi Shop, HNG: DSi Browser, KGU: Flipnote Studio, KPC: Photo Clock
+		switch strings.ToUpper(gameID[:3]) {
+		case "HNF", "HNG", "KGU", "KPC":
 			return true
 		}
 	}
