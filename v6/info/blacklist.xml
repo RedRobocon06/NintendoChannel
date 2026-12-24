@@ -91,6 +91,8 @@
     <game id="HCGJ" title="Wii + Internet (Japan) (JA)" />
     <game id="HCGP" title="Wii &amp; the Internet (Europe) (EN,FR,DE,ES,IT,NL)" />
     <game id="HCGX" title="Wii &amp; the Internet (Europe) (EN,FR,DE,ES,IT,NL)" />
+    <game id="HCRE" title="The Legend of Zelda: Skyward Sword - Save Data Update Channel (USA) (EN)" />
+    <game id="HCRP" title="The Legend of Zelda: Skyward Sword - Save Data Update Channel (USA) (EN,FR,DE,ES,IT,NL)" />
     <game id="HCSE" title="Wii U Transfer Tool (USA) (EN)" />
     <game id="HCSJ" title="Wii U Transfer Tool (Japan) (JA)" />
     <game id="HCSP" title="Wii U Transfer Tool (Europe) (EN,FR,DE,ES,IT,NL)" />
@@ -104,6 +106,8 @@
     <game id="HCYP" title="Wii Menu Electronic Manual (Wii Mini) (Europe) (EN,FR,DE,ES,IT,NL)" />
     <game id="HDME" title="Dr. Mario Online Rx (Beta) (USA) (EN)" />
     <game id="HMEE" title="StreetPass Mii Plaza Ver. 5.0 (USA) (EN)" />
+    <game id="HNIE" title="Nintendo DSi Camera (USA) (EN)" />
+    <game id="HNKE" title="Nintendo DSi Sound (USA) (EN)" />
     <game id="J2ME" title="Monster Hunter Generations Ultimate Save Transfer App (USA) (EN)" />
     <game id="JA5E" title="Metroid Prime: Federation Force Blast Ball Update (USA) (EN)" />
     <game id="JC9E" title="Ambassador Certificate (USA) (EN)" />
