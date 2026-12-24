@@ -171,7 +171,7 @@ func (i *Info) MakeInfo(fileID uint32, game *gametdb.Game, title, synopsis strin
 
 	i.Header.PictureOffset = i.GetCurrentSize(imageBuffer)
 	coverType := titleType
-	if isWiiShopTitleType(i.Header.TitleType) || i.Header.TitleType == constants.NintendoDSiWare {
+	if isWiiShopTitleType(i.Header.TitleType) || i.Header.TitleType == constants.NintendoDSiWare || i.Header.TitleType == constants.ThreeDSDownload {
 		coverType = i.Header.TitleType
 	}
 	i.WriteCoverArt(imageBuffer, coverType, region, game.ID)
