@@ -18,6 +18,7 @@ import (
 	"strings"
 	"time"
 
+	_ "golang.org/x/image/bmp"
 	"golang.org/x/image/draw"
 )
 
@@ -29,6 +30,7 @@ var regionToStr = map[constants.Region]string{
 var titleTypeToStr = map[constants.TitleType]string{
 	constants.Wii:             "wii",
 	constants.NintendoDS:      "ds",
+	constants.NintendoDSiWare: "ds",
 	constants.NintendoThreeDS: "3ds",
 	constants.ThreeDSDownload: "3ds",
 }
@@ -36,6 +38,7 @@ var titleTypeToStr = map[constants.TitleType]string{
 var consoleToImageType = map[constants.TitleType]string{
 	constants.Wii:             "cover",
 	constants.NintendoDS:      "cover",
+	constants.NintendoDSiWare: "cover",
 	constants.NintendoThreeDS: "cover",
 	constants.ThreeDSDownload: "cover",
 }
@@ -43,6 +46,7 @@ var consoleToImageType = map[constants.TitleType]string{
 var consoleToTempImageType = map[constants.TitleType][]byte{
 	constants.Wii:             PlaceholderWii,
 	constants.NintendoDS:      PlaceholderDS,
+	constants.NintendoDSiWare: PlaceholderDS,
 	constants.NintendoThreeDS: Placeholder3DS,
 	constants.ThreeDSDownload: Placeholder3DS,
 }
@@ -97,6 +101,34 @@ func fetchWiiShopSnapshot(titleType constants.TitleType, gameID string) image.Im
 			if err == nil {
 				return img
 			}
+		}
+	}
+	return nil
+}
+
+func fetchDSiShopSnapshot(gameID string) image.Image {
+	id := strings.ToUpper(strings.TrimSpace(gameID))
+	if len(id) < 4 {
+		return nil
+	}
+	base := strings.TrimRight(os.Getenv("DSISHOP_SNAPSHOT_URL"), "/")
+	if base == "" {
+		base = "http://ccs.cdn.t.shop.nintendowifi.net/ccs/download"
+	}
+	for _, file := range []string{"FFFD0001", "FFFD0000"} {
+		url := fmt.Sprintf("%s/00030004%s/%s", base, hex.EncodeToString([]byte(id[:4])), file)
+		resp, err := coverClient.Get(url)
+		if err != nil {
+			continue
+		}
+		if resp.StatusCode != http.StatusOK {
+			resp.Body.Close()
+			continue
+		}
+		img, _, err := image.Decode(resp.Body)
+		resp.Body.Close()
+		if err == nil {
+			return img
 		}
 	}
 	return nil
@@ -163,6 +195,10 @@ func (i *Info) WriteCoverArt(buffer *bytes.Buffer, titleType constants.TitleType
 	if useShop {
 		folder = "wiishop"
 	}
+	if titleType == constants.NintendoDSiWare {
+		useShop = true
+		folder = "dsishop"
+	}
 
 	path := fmt.Sprintf("%s/%s/%s/%s.jpg", common.GetConfig().ImagesPath, folder, prefRegion, gameID)
 	if data, err := os.ReadFile(path); err == nil && len(data) > 0 {
@@ -178,7 +214,9 @@ func (i *Info) WriteCoverArt(buffer *bytes.Buffer, titleType constants.TitleType
 	}
 
 	var img image.Image
-	if useShop {
+	if titleType == constants.NintendoDSiWare {
+		img = fetchDSiShopSnapshot(gameID)
+	} else if useShop {
 		img = fetchWiiShopSnapshot(titleType, gameID)
 	}
 	fromShop := img != nil
@@ -193,7 +231,7 @@ func (i *Info) WriteCoverArt(buffer *bytes.Buffer, titleType constants.TitleType
 
 	x, y := img.Bounds().Dx(), img.Bounds().Dy()
 
-	if x >= y || titleType == constants.NintendoThreeDS || titleType == constants.NintendoDS || titleType == constants.ThreeDSDownload {
+	if x >= y || titleType == constants.NintendoThreeDS || titleType == constants.NintendoDS || titleType == constants.NintendoDSiWare || titleType == constants.ThreeDSDownload {
 		img = resize(img, 384, int(float64(y)*(384.0/float64(x))))
 	} else {
 		img = resize(img, int(float64(x)*(384.0/float64(y))), 384)
