@@ -5,14 +5,17 @@ import (
 	"NintendoChannel/constants"
 	"bytes"
 	_ "embed"
+	"encoding/hex"
 	"fmt"
 	"image"
 	"image/color"
+	_ "image/gif"
 	"image/jpeg"
 	_ "image/png"
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"golang.org/x/image/draw"
@@ -54,6 +57,57 @@ var PlaceholderDS []byte
 var PlaceholderWii []byte
 
 var coverClient = &http.Client{Timeout: 5 * time.Second}
+
+func isWiiShopTitleType(t constants.TitleType) bool {
+	switch t {
+	case constants.WiiChannel, constants.WiiWare_, constants.NES, constants.SNES, constants.Nintendo64,
+		constants.TurboGrafx16, constants.Genesis, constants.NeoGeo, constants.MasterSystem,
+		constants.Commodore64, constants.VirtualConsoleArcade:
+		return true
+	}
+	return false
+}
+
+func fetchWiiShopSnapshot(titleType constants.TitleType, gameID string) image.Image {
+	id := strings.ToUpper(strings.TrimSpace(gameID))
+	if len(id) < 4 {
+		return nil
+	}
+	base := strings.TrimRight(os.Getenv("WIISHOP_SNAPSHOT_URL"), "/")
+	if base == "" {
+		base = "http://ccs.cdn.c.shop.nintendowifi.net/ccs/download"
+	}
+	prefixes := []string{"00010001"}
+	if titleType == constants.WiiChannel {
+		prefixes = append(prefixes, "00010002")
+	}
+	for _, prefix := range prefixes {
+		for _, file := range []string{"FFFD0001", "FFFD0000"} {
+			url := fmt.Sprintf("%s/%s%s/%s", base, prefix, hex.EncodeToString([]byte(id[:4])), file)
+			resp, err := coverClient.Get(url)
+			if err != nil {
+				continue
+			}
+			if resp.StatusCode != http.StatusOK {
+				resp.Body.Close()
+				continue
+			}
+			img, _, err := image.Decode(resp.Body)
+			resp.Body.Close()
+			if err == nil {
+				return img
+			}
+		}
+	}
+	return nil
+}
+
+func placeholderFor(titleType constants.TitleType) []byte {
+	if data, ok := consoleToTempImageType[titleType]; ok {
+		return data
+	}
+	return PlaceholderWii
+}
 
 func fetchCoverImage(console, primaryRegion, gameID string) image.Image {
 	regions := []string{primaryRegion, "US", "EN", "JA", "AU", "DE", "FR", "ES", "IT", "NL"}
@@ -104,7 +158,13 @@ func (i *Info) WriteCoverArt(buffer *bytes.Buffer, titleType constants.TitleType
 		prefRegion = "US"
 	}
 
-	path := fmt.Sprintf("%s/%s/%s/%s.jpg", common.GetConfig().ImagesPath, console, prefRegion, gameID)
+	useShop := isWiiShopTitleType(titleType)
+	folder := console
+	if useShop {
+		folder = "wiishop"
+	}
+
+	path := fmt.Sprintf("%s/%s/%s/%s.jpg", common.GetConfig().ImagesPath, folder, prefRegion, gameID)
 	if data, err := os.ReadFile(path); err == nil && len(data) > 0 {
 		buffer.Write(data)
 		i.Header.PictureSize = uint32(buffer.Len() - startOffset)
@@ -112,24 +172,31 @@ func (i *Info) WriteCoverArt(buffer *bytes.Buffer, titleType constants.TitleType
 	}
 
 	if os.Getenv("NC_NO_COVERS") != "" {
-		buffer.Write(consoleToTempImageType[titleType])
+		buffer.Write(placeholderFor(titleType))
 		i.Header.PictureSize = uint32(buffer.Len() - startOffset)
 		return
 	}
 
-	img := fetchCoverImage(console, prefRegion, gameID)
+	var img image.Image
+	if useShop {
+		img = fetchWiiShopSnapshot(titleType, gameID)
+	}
+	fromShop := img != nil
 	if img == nil {
-		buffer.Write(consoleToTempImageType[titleType])
+		img = fetchCoverImage(console, prefRegion, gameID)
+	}
+	if img == nil {
+		buffer.Write(placeholderFor(titleType))
 		i.Header.PictureSize = uint32(buffer.Len() - startOffset)
 		return
 	}
 
 	x, y := img.Bounds().Dx(), img.Bounds().Dy()
 
-	if titleType != constants.NintendoThreeDS && titleType != constants.NintendoDS && titleType != constants.ThreeDSDownload {
-		img = resize(img, int(float64(x)*(384.0/float64(y))), 384)
-	} else {
+	if x >= y || titleType == constants.NintendoThreeDS || titleType == constants.NintendoDS || titleType == constants.ThreeDSDownload {
 		img = resize(img, 384, int(float64(y)*(384.0/float64(x))))
+	} else {
+		img = resize(img, int(float64(x)*(384.0/float64(y))), 384)
 	}
 
 	offsetX := (384 - img.Bounds().Dx()) / 2
@@ -146,6 +213,10 @@ func (i *Info) WriteCoverArt(buffer *bytes.Buffer, titleType constants.TitleType
 
 	buffer.Write(imgBuffer.Bytes())
 	i.Header.PictureSize = uint32(buffer.Len() - startOffset)
+
+	if useShop && !fromShop {
+		return
+	}
 
 	if err := os.MkdirAll(filepath.Dir(path), 0777); err == nil {
 		_ = os.WriteFile(path, imgBuffer.Bytes(), 0666)
