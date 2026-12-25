@@ -4,8 +4,10 @@ import (
 	"NintendoChannel/common"
 	"NintendoChannel/constants"
 	"bytes"
+	"crypto/tls"
 	_ "embed"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"image"
 	"image/color"
@@ -16,6 +18,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	_ "golang.org/x/image/bmp"
@@ -134,6 +137,115 @@ func fetchDSiShopSnapshot(gameID string) image.Image {
 	return nil
 }
 
+var eShopClient = &http.Client{
+	Timeout:   30 * time.Second,
+	Transport: &http.Transport{Proxy: http.ProxyFromEnvironment, TLSClientConfig: &tls.Config{InsecureSkipVerify: true}},
+}
+
+var eShopCountry = map[string]string{"US": "US", "EN": "GB", "JA": "JP"}
+
+type eShopTitle struct {
+	ProductCode string `json:"product_code"`
+	BannerURL   string `json:"banner_url"`
+}
+
+var (
+	eShopMutex    sync.Mutex
+	eShopCatalogs = map[string]map[string]eShopTitle{}
+)
+
+func eShopCatalog(country string) map[string]eShopTitle {
+	eShopMutex.Lock()
+	defer eShopMutex.Unlock()
+
+	if catalog, ok := eShopCatalogs[country]; ok {
+		return catalog
+	}
+
+	base := eShopBaseURL()
+
+	catalog := map[string]eShopTitle{}
+	for offset := 0; ; {
+		var page struct {
+			Contents struct {
+				Content []struct {
+					Title eShopTitle `json:"title"`
+				} `json:"content"`
+				Total int `json:"total"`
+			} `json:"contents"`
+		}
+
+		err := getJSON(fmt.Sprintf("%s/%s/titles?shop_id=1&limit=200&offset=%d", base, country, offset), &page)
+		if err != nil {
+			break
+		}
+
+		for _, content := range page.Contents.Content {
+			code := content.Title.ProductCode
+			if len(code) >= 10 && (strings.HasPrefix(code, "CTR-") || strings.HasPrefix(code, "KTR-")) {
+				catalog[code[len(code)-4:]] = content.Title
+			}
+		}
+
+		offset += len(page.Contents.Content)
+		if len(page.Contents.Content) == 0 || offset >= page.Contents.Total {
+			break
+		}
+	}
+
+	eShopCatalogs[country] = catalog
+	return catalog
+}
+
+func getJSON(url string, target any) error {
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Accept", "application/json")
+
+	resp, err := eShopClient.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("status %s", resp.Status)
+	}
+	return json.NewDecoder(resp.Body).Decode(target)
+}
+
+func eShopBaseURL() string {
+	if base := strings.TrimRight(os.Getenv("ESHOP_CATALOG_URL"), "/"); base != "" {
+		return base
+	}
+	return "https://samurai.ctr.shop.nintendo.net/samurai/ws"
+}
+
+// fetchEShopImage gets the title's eShop banner.
+func fetchEShopImage(region, gameID string) image.Image {
+	title, ok := eShopCatalog(eShopCountry[region])[strings.ToUpper(strings.TrimSpace(gameID))]
+	if !ok || title.BannerURL == "" {
+		return nil
+	}
+
+	resp, err := eShopClient.Get(title.BannerURL)
+	if err != nil {
+		return nil
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return nil
+	}
+	img, _, err := image.Decode(resp.Body)
+	if err != nil {
+		return nil
+	}
+	return img
+}
+
 func placeholderFor(titleType constants.TitleType) []byte {
 	if data, ok := consoleToTempImageType[titleType]; ok {
 		return data
@@ -199,6 +311,10 @@ func (i *Info) WriteCoverArt(buffer *bytes.Buffer, titleType constants.TitleType
 		useShop = true
 		folder = "dsishop"
 	}
+	if titleType == constants.ThreeDSDownload {
+		useShop = true
+		folder = "eshop_banner"
+	}
 
 	path := fmt.Sprintf("%s/%s/%s/%s.jpg", common.GetConfig().ImagesPath, folder, prefRegion, gameID)
 	if data, err := os.ReadFile(path); err == nil && len(data) > 0 {
@@ -216,6 +332,8 @@ func (i *Info) WriteCoverArt(buffer *bytes.Buffer, titleType constants.TitleType
 	var img image.Image
 	if titleType == constants.NintendoDSiWare {
 		img = fetchDSiShopSnapshot(gameID)
+	} else if titleType == constants.ThreeDSDownload {
+		img = fetchEShopImage(prefRegion, gameID)
 	} else if useShop {
 		img = fetchWiiShopSnapshot(titleType, gameID)
 	}
