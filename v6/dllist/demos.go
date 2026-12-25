@@ -97,6 +97,12 @@ var RegionalDemos = map[constants.Region][]DemoEntry{
 	constants.Japan: {},
 }
 
+// Limits built into the Nintendo Channel itself, go over either one and DS Download doesn't show.
+const (
+	maxDemosPerList  = 30
+	maxDemosPerTitle = 5
+)
+
 func PopulateDemos() {
 	dl := NewNinchDllist()
 	err := dl.Read(kaitai.NewStream(bytes.NewReader(constants.DLList)), nil, dl)
@@ -125,6 +131,9 @@ func PopulateDemos() {
 			} else {
 				entries[idx].ID = crc32.Checksum([]byte(fmt.Sprintf("%d:%s", region, full)), crcTable)
 			}
+		}
+		if len(entries) > maxDemosPerList {
+			entries = entries[:maxDemosPerList]
 		}
 		RegionalDemos[region] = entries
 	}
@@ -262,6 +271,9 @@ func MatchDemos(region constants.Region, titleID uint32, gameTitle string) []inf
 		copy(entry.Title[:], utf16.Encode([]rune(demo.Title)))
 		copy(entry.Subtitle[:], utf16.Encode([]rune(demo.Subtitle)))
 		matches = append(matches, entry)
+		if len(matches) == maxDemosPerTitle {
+			break
+		}
 	}
 
 	return matches
