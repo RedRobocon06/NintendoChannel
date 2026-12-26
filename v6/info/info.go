@@ -9,6 +9,7 @@ import (
 	"encoding/binary"
 	"encoding/xml"
 	"fmt"
+	"html"
 	"hash/crc32"
 	"os"
 	"strings"
@@ -147,7 +148,41 @@ func otherCompanies(game *gametdb.Game) (others []string, nintendo bool) {
 	return others, nintendo
 }
 
-func copyrightText(game *gametdb.Game) string {
+var eShopCopyrights sync.Map
+
+func fetchEShopCopyright(region, gameID string) string {
+	country := eShopCountry[region]
+	if country == "" || len(gameID) < 4 {
+		return ""
+	}
+	title, ok := eShopCatalog(country)[strings.ToUpper(gameID[:4])]
+	if !ok || title.ID == 0 {
+		return ""
+	}
+
+	url := fmt.Sprintf("%s/%s/title/%d?shop_id=1", eShopBaseURL(), country, title.ID)
+	if text, ok := eShopCopyrights.Load(url); ok {
+		return text.(string)
+	}
+
+	var detail struct {
+		Title struct {
+			Copyright struct {
+				Text string `json:"text"`
+			} `json:"copyright"`
+		} `json:"title"`
+	}
+	if err := getJSON(url, &detail); err != nil {
+		return ""
+	}
+
+	text := strings.NewReplacer("<br>", "\n", "<br/>", "\n", "<br />", "\n", "\r", "").Replace(detail.Title.Copyright.Text)
+	text = strings.TrimSpace(html.UnescapeString(text))
+	eShopCopyrights.Store(url, text)
+	return text
+}
+
+func copyrightText(game *gametdb.Game, titleType constants.TitleType, region constants.Region) string {
 	copyrightsOnce.Do(loadCopyrights)
 
 	id := strings.ToUpper(game.ID)
@@ -157,6 +192,12 @@ func copyrightText(game *gametdb.Game) string {
 	if len(id) > 4 {
 		if text, ok := copyrights[id[:4]]; ok {
 			return text
+		}
+	}
+
+	if titleType == constants.NintendoThreeDS || titleType == constants.ThreeDSDownload {
+		if text := fetchEShopCopyright(regionToStr[region], id); text != "" {
+			return wordwrap.WrapString(text, 40)
 		}
 	}
 
@@ -230,7 +271,7 @@ func (i *Info) MakeInfo(fileID uint32, game *gametdb.Game, title, synopsis strin
 		copy(i.PlayersText[:], append(temp, utf16.Encode([]rune(fmt.Sprintf("%d Players (Online)", game.Features.OnlinePlayers)))...))
 	}
 
-	copy(i.DisclaimerText[:len(i.DisclaimerText)-1], utf16.Encode([]rune(copyrightText(game))))
+	copy(i.DisclaimerText[:len(i.DisclaimerText)-1], utf16.Encode([]rune(copyrightText(game, titleType, region))))
 
 	if v, ok := timePlayed[game.ID[:4]]; ok {
 		i.Header.TimesPlayedTableOffset = 6744
