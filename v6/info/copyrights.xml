@@ -3,12 +3,48 @@
 <copyrights>
 <!-- Nintendo DS -->
     <game
+      id="ANDE" <!--Brain Age-->
+      text="© 2005-2006 Nintendo.&#10;© 2006 NIKOLI CO., Ltd."
+    />
+	<game
+      id="ANME" <!--Brain Age 2-->
+      text="© 2005-2007 Nintendo.&#10;© 2007 NIKOLI CO., Ltd."
+    />
+	<game
+      id="AG3E" <!--Flash Focus-->
+      text="© 2007 Nintendo.&#10;© 2007 NBGI."
+    />
+	<game
+      id="TADE" <!--Kirby Mass Attack-->
+      text="© 2011 Nintendo / HAL Laboratory, Inc."
+    />
+    <game
+      id="AB3E" <!--Mario Hoops 3-on-3-->
+      text="© 2006 Nintendo.&#10;© 2006 SQUARE ENIX."
+    />
+    <game
+      id="AMCE" <!--Mario Kart DS-->
+      text="© 2005 Nintendo."
+    />
+    <game
+      id="A8TE" <!--Mario Party DS-->
+      text="© 2007 Nintendo.&#10;© 2007 HUDSON SOFT."
+    />
+    <game
       id="A2DE" <!--New Super Mario Bros.-->
       text="© 2006 Nintendo."
     />
     <game
+      id="A8NE" <!--Planet Puzzle League-->
+      text="© 2007 Nintendo / INTELLIGENT SYSTEMS."
+    />
+    <game
       id="ASME" <!--Super Mario 64 DS-->
       text="© 2004 Nintendo."
+    />
+    <game
+      id="UORE" <!--WarioWare D.I.Y.-->
+      text="© 2009-2010 Nintendo.&#10;Co-developed by INTELLIGENT SYSTEMS."
     />
 
 <!-- Nintendo DSiWare -->
@@ -16,8 +52,24 @@
       id="KD9E" <!--Dr. Mario Express-->
       text="© 2008-2009 Nintendo."
     />
+    <game
+      id="KGUE" <!--Flipnote Studio-->
+      text="© 2009 Nintendo."
+    />
+    <game
+      id="HNGE" <!--Nintendo DSi Browser-->
+      text="© 2009 Nintendo."
+    />
 
 <!-- Wii -->
+    <game
+      id="RMCE" <!--Mario Kart Wii-->
+      text="© 2008 Nintendo."
+    />
+    <game
+      id="RM8E" <!--Mario Party 8-->
+      text="© 2007 Nintendo.&#10;© 2007 HUDSON SOFT."
+    />
     <game
       id="SMNE" <!--New Super Mario Bros. Wii-->
       text="© 2009 Nintendo."
@@ -25,6 +77,30 @@
     <game
       id="SOME" <!--Rhythm Heaven Fever-->
       text="© 2011-2012 Nintendo.&#10;© 2011-2012 Tsunku♂.&#10;Co-developed by TNX."
+    />
+    <game
+      id="RMGE" <!--Super Mario Galaxy-->
+      text="© 2007 Nintendo."
+    />
+    <game
+      id="SB4E" <!--Super Mario Galaxy 2-->
+      text="© 2010 Nintendo."
+    />
+    <game
+      id="RSBE" <!--Super Smash Bros. Brawl-->
+      text="© 2008 Nintendo / HAL Laboratory, Inc.&#10;Characters: © Nintendo / HAL Laboratory, Inc. /&#10;Pokémon. / Creatures Inc. / GAME FREAK Inc. /&#10;SHIGESATO ITOI / APE Inc. /&#10;INTELLIGENT SYSTEMS / Konami&#10;Digital Entertainment Co., Ltd. / SEGA"
+    />
+    <game
+      id="RODE" <!--WarioWare Smooth Moves-->
+      text="© 2006-2007 Nintendo.&#10;Co-developed by INTELLIGENT SYSTEMS."
+    />
+    <game
+      id="RHAE" <!--Wii Play-->
+      text="© 2006-2007 Nintendo."
+    />
+    <game
+      id="SC8E" <!--Wii Play Motion-->
+      text="© 2011 Nintendo."
     />
 
 <!-- WiiWare -->
