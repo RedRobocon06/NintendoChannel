@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Only the first 30 demos of each region are used, and 5 per game, going over these limits will be ignored by the generator.
+-->
+<demos>
+  <region name="USA">
+    <demo
+      id="3811447235"
+      title="100 Classic Books"
+      titleid="1737258670"
+      rating="9"
+      new="true"
+    />
+    <demo
+      id="76014458"
+      title="America's Test Kitchen"
+      subtitle="Pots de Crème Demo"
+      titleid="1764120452"
+      rating="9"
+    />
+    <demo
+      id="941060636"
+      title="America's Test Kitchen"
+      subtitle="Roasted Red Potatoes Demo"
+      titleid="1764120452"
+      rating="9"
+    />
+    <demo
+      id="3968879535"
+      title="Art Academy"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="839603576"
+      title="Big Brain Academy"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="359174269"
+      title="Brain Age Demo"
+      titleid="33884163"
+      rating="9"
+    />
+    <demo
+      id="568827099"
+      title="Brain Age 2 Demo"
+      titleid="284234639"
+      rating="9"
+    />
+    <demo
+      id="839603577"
+      title="Clubhouse Games"
+      subtitle="(Darts)"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="839603578"
+      title="Clubhouse Games"
+      subtitle="(Turncoat)"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="839603580"
+      title="Crosswords DS-Anagrams Demo"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="152017202"
+      title="Crosswords DS-Crosswords Demo"
+      titleid="1599282847"
+      rating="9"
+    />
+    <demo
+      id="839603581"
+      title="Crosswords DS-Wordsearch Demo"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="1361843127"
+      title="Custom Robo Arena"
+      titleid="1737258670"
+      rating="10"
+    />
+    <demo
+      id="839603592"
+      title="Elite Beat Agents"
+      titleid="1737258670"
+      rating="10"
+    />
+    <demo
+      id="1972710029"
+      title="Flash Focus Demo"
+      titleid="697480931"
+      rating="9"
+    />
+    <demo
+      id="1314786853"
+      title="Flipnote Studio Theater"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="1141533641"
+      title="Fossil Fighters"
+      subtitle="Cleaning Demo"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="1687629128"
+      title="Fossil Fighters"
+      subtitle="Gift Fossil (Air)"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="548229158"
+      title="Fossil Fighters"
+      subtitle="Gift Fossil (Earth)"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="918716973"
+      title="Fossil Fighters"
+      subtitle="Gift Fossil (Fire)"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="262123039"
+      title="Fossil Fighters"
+      subtitle="Gift Fossil (Neutral)"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="1557878207"
+      title="Fossil Fighters"
+      subtitle="Gift Fossil (Water)"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="2168449850"
+      title="Fossil Fighters: Champions"
+      titleid="1206858045"
+      rating="9"
+    />
+    <demo
+      id="2043275873"
+      title="Kirby Mass Attack"
+      titleid="302350231"
+      rating="9"
+    />
+    <demo
+      id="2916048647"
+      title="Magnetica"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="839603582"
+      title="Mario Kart DS"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="637076708"
+      title="Mario vs. Donkey Kong 2:"
+      subtitle="March of the Minis"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="3608653489"
+      title="Mario vs. Donkey Kong:"
+      subtitle="Mini-Land Mayhem!"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="839603594"
+      title="Meteos"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="839603583"
+      title="Metroid Prime Hunters"
+      titleid="1737258670"
+      rating="11"
+    />
+    <demo
+      id="270763606"
+      title="Mystery Case Files:"
+      subtitle="MillionHeir"
+      titleid="2042077528"
+      rating="9"
+    />
+    <demo
+      id="1879850935"
+      title="Personal Trainer: Cooking"
+      subtitle="Lasagna Demo"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="187959385"
+      title="Personal Trainer: Cooking"
+      subtitle="Mac &amp; Cheese Demo"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="692916852"
+      title="Personal Trainer: Math"
+      titleid="923223269"
+      rating="9"
+    />
+    <demo
+      id="340771894"
+      title="Picross 3D"
+      titleid="1652375569"
+      rating="9"
+    />
+    <demo
+      id="1160072908"
+      title="Picross DS"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="4056548567"
+      title="Planet Puzzle League"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="839603595"
+      title="Pokémon Mystery Dungeon:"
+      subtitle="Explorers of Sky Demo"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="2147201832"
+      title="Pokémon Ranger: Guardian Signs"
+      subtitle="Demo"
+      titleid="2066395031"
+      rating="9"
+    />
+    <demo
+      id="839603596"
+      title="Pokémon Trozei!"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="1308838811"
+      title="Rhythm Heaven"
+      titleid="1231101988"
+      rating="9"
+    />
+    <demo
+      id="839603597"
+      title="Tetris DS"
+      subtitle="(Push)"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="839603598"
+      title="Tetris DS"
+      subtitle="(Standard)"
+      titleid="1737258670"
+      rating="9"
+    />
+    <demo
+      id="2448792341"
+      title="True Swing Golf"
+      titleid="1737258670"
+      rating="9"
+    />
+  </region>
+  <region name="Europe">
+  </region>
+  <region name="Japan">
+  </region>
+</demos>
