@@ -1,4 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <copyrights>
+<!-- Nintendo DS -->
+    <game
+      id="A2DE" <!--New Super Mario Bros.-->
+      text="© 2006 Nintendo."
+    />
+    <game
+      id="ASME" <!--Super Mario 64 DS-->
+      text="© 2004 Nintendo."
+    />
+
+<!-- Nintendo DSiWare -->
+
+<!-- Wii -->
+    <game
+      id="SMNE" <!--New Super Mario Bros. Wii-->
+      text="© 2009 Nintendo."
+    />
+    <game
+      id="SOME" <!--Rhythm Heaven Fever-->
+      text="© 2011-2012 Nintendo.&#10;© 2011-2012 Tsunku♂.&#10;Co-developed by TNX."
+    />
+
+<!-- WiiWare -->
+
+<!-- Wii Channels -->
+    <game
+      id="HATE" <!--Nintendo Channel-->
+      text="© 2008 Nintendo."
+    />
+
+<!-- NES - Virtual Console (Wii) -->
+<!-- Super NES - Virtual Console (Wii) -->
+<!-- Nintendo 64 - Virtual Console (Wii) -->
+<!-- TurboGrafx16 - Virtual Console (Wii) -->
+<!-- Sega Genesis - Virtual Console (Wii) -->
+<!-- NEOGEO - Virtual Console (Wii) -->
+<!-- MASTER SYSTEM - Virtual Console (Wii) -->
+<!-- Commodore 64 - Virtual Console (Wii) -->
+<!-- Virtual Console Arcade - Virtual Console (Wii) -->
 </copyrights>
