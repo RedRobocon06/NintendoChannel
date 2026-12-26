@@ -145,6 +145,7 @@ var eShopClient = &http.Client{
 var eShopCountry = map[string]string{"US": "US", "EN": "GB", "JA": "JP"}
 
 type eShopTitle struct {
+	ID          int64  `json:"id"`
 	ProductCode string `json:"product_code"`
 	BannerURL   string `json:"banner_url"`
 }
