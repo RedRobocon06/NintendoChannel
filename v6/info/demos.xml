@@ -4,19 +4,21 @@
 -->
 <demos>
   <region name="USA">
+<!--
     <demo
       id="3811447235"
       title="100 Classic Books"
       titleid="1737258670"
       rating="9"
-      new="true"
     />
+-->
     <demo
       id="76014458"
       title="America's Test Kitchen"
       subtitle="Pots de Crème Demo"
       titleid="1764120452"
       rating="9"
+      new="true"
     />
     <demo
       id="941060636"
@@ -24,7 +26,9 @@
       subtitle="Roasted Red Potatoes Demo"
       titleid="1764120452"
       rating="9"
+      new="true"
     />
+<!--
     <demo
       id="3968879535"
       title="Art Academy"
@@ -37,6 +41,7 @@
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="359174269"
       title="Brain Age Demo"
@@ -49,6 +54,7 @@
       titleid="284234639"
       rating="9"
     />
+<!--
     <demo
       id="839603577"
       title="Clubhouse Games"
@@ -63,6 +69,7 @@
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="839603580"
       title="Crosswords DS-Anagrams Demo"
@@ -81,6 +88,7 @@
       titleid="1737258670"
       rating="9"
     />
+<!--
     <demo
       id="1361843127"
       title="Custom Robo Arena"
@@ -93,6 +101,7 @@
       titleid="1737258670"
       rating="10"
     />
+-->
     <demo
       id="1972710029"
       title="Flash Focus Demo"
@@ -119,6 +128,7 @@
       titleid="1737258670"
       rating="9"
     />
+<!--
     <demo
       id="548229158"
       title="Fossil Fighters"
@@ -126,6 +136,8 @@
       titleid="1737258670"
       rating="9"
     />
+-->
+<!--
     <demo
       id="918716973"
       title="Fossil Fighters"
@@ -133,6 +145,8 @@
       titleid="1737258670"
       rating="9"
     />
+-->
+<!--
     <demo
       id="262123039"
       title="Fossil Fighters"
@@ -140,6 +154,8 @@
       titleid="1737258670"
       rating="9"
     />
+-->
+<!--
     <demo
       id="1557878207"
       title="Fossil Fighters"
@@ -147,6 +163,7 @@
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="2168449850"
       title="Fossil Fighters: Champions"
@@ -159,12 +176,14 @@
       titleid="302350231"
       rating="9"
     />
+<!--
     <demo
       id="2916048647"
       title="Magnetica"
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="839603582"
       title="Mario Kart DS"
@@ -185,12 +204,14 @@
       titleid="1737258670"
       rating="9"
     />
+<!--
     <demo
       id="839603594"
       title="Meteos"
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="839603583"
       title="Metroid Prime Hunters"
@@ -210,6 +231,7 @@
       subtitle="Lasagna Demo"
       titleid="1737258670"
       rating="9"
+      new="true"
     />
     <demo
       id="187959385"
@@ -217,6 +239,7 @@
       subtitle="Mac &amp; Cheese Demo"
       titleid="1737258670"
       rating="9"
+      new="true"
     />
     <demo
       id="692916852"
@@ -230,12 +253,14 @@
       titleid="1652375569"
       rating="9"
     />
+<!--
     <demo
       id="1160072908"
       title="Picross DS"
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="4056548567"
       title="Planet Puzzle League"
@@ -249,6 +274,7 @@
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="2147201832"
       title="Pokémon Ranger: Guardian Signs"
@@ -256,12 +282,14 @@
       titleid="2066395031"
       rating="9"
     />
+<!--
     <demo
       id="839603596"
       title="Pokémon Trozei!"
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="1308838811"
       title="Rhythm Heaven"
@@ -282,12 +310,14 @@
       titleid="1737258670"
       rating="9"
     />
+<!--
     <demo
       id="2448792341"
       title="True Swing Golf"
       titleid="1737258670"
       rating="9"
     />
+-->
   </region>
   <region name="Europe">
   </region>
