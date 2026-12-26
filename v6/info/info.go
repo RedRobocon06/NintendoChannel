@@ -7,10 +7,12 @@ import (
 	"bytes"
 	"context"
 	"encoding/binary"
+	"encoding/xml"
 	"fmt"
 	"hash/crc32"
 	"os"
 	"strings"
+	"sync"
 	"unicode/utf16"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -92,12 +94,87 @@ func formatGenreText(rawGenre string) string {
 	return strings.Join(genres, ", ")
 }
 
+const copyrightsPath = "v6/info/copyrights.xml"
+
+var (
+	copyrightsOnce sync.Once
+	copyrights     map[string]string
+)
+
+// loadCopyrights reads copyrights.xml.
+func loadCopyrights() {
+	copyrights = map[string]string{}
+
+	data, err := os.ReadFile(copyrightsPath)
+	if os.IsNotExist(err) {
+		return
+	}
+	common.CheckError(err)
+
+	var doc struct {
+		Games []struct {
+			ID   string `xml:"id,attr"`
+			Text string `xml:"text,attr"`
+		} `xml:"game"`
+	}
+	common.CheckError(xml.Unmarshal(data, &doc))
+
+	for _, g := range doc.Games {
+		copyrights[strings.ToUpper(strings.TrimSpace(g.ID))] = g.Text
+	}
+}
+
+func otherCompanies(game *gametdb.Game) (others []string, nintendo bool) {
+	var names []string
+	for _, name := range strings.FieldsFunc(game.Developer+","+game.Publisher, func(r rune) bool { return r == ',' || r == '/' }) {
+		name = strings.TrimSpace(name)
+		switch strings.ToLower(strings.TrimSuffix(name, ".")) {
+		case "", "inc", "ltd", "llc", "co", "co., ltd":
+			continue
+		}
+		names = append(names, name)
+	}
+
+	seen := map[string]bool{}
+	for _, name := range names {
+		if strings.HasPrefix(name, "Nintendo") {
+			nintendo = true
+		} else if !seen[strings.ToLower(name)] {
+			seen[strings.ToLower(name)] = true
+			others = append(others, name)
+		}
+	}
+	return others, nintendo
+}
+
+func copyrightText(game *gametdb.Game) string {
+	copyrightsOnce.Do(loadCopyrights)
+
+	id := strings.ToUpper(game.ID)
+	if text, ok := copyrights[id]; ok {
+		return text
+	}
+	if len(id) > 4 {
+		if text, ok := copyrights[id[:4]]; ok {
+			return text
+		}
+	}
+
+	year := game.ReleaseDate.Year
+	others, nintendo := otherCompanies(game)
+	if year == "" || !nintendo {
+		return ""
+	}
+
+	names := strings.Join(append([]string{"Nintendo"}, others...), " / ")
+	return wordwrap.WrapString(fmt.Sprintf("© %s %s.", year, strings.TrimSuffix(names, ".")), 40)
+}
+
 func (i *Info) MakeInfo(fileID uint32, game *gametdb.Game, title, synopsis string, region constants.Region, language constants.Language, titleType constants.TitleType, ratingDescriptors []string, recommendations map[string]common.TitleRecommendation, demos []DemoTable, videos []VideoTable) {
 	i.GetSupportedControllers(&game.Controllers)
 	i.GetSupportedFeatures(game)
 	i.GetSupportedLanguages(game.Languages)
 
-	// Wrap title naturally across the two 30-character lines without stripping ':' or '-'
 	if len([]rune(title)) > 30 {
 		wrappedTitle := wordwrap.WrapString(title, 30)
 		for p, line := range strings.Split(wrappedTitle, "\n") {
@@ -153,7 +230,7 @@ func (i *Info) MakeInfo(fileID uint32, game *gametdb.Game, title, synopsis strin
 		copy(i.PlayersText[:], append(temp, utf16.Encode([]rune(fmt.Sprintf("%d Players (Online)", game.Features.OnlinePlayers)))...))
 	}
 
-	copy(i.DisclaimerText[:], utf16.Encode([]rune("Game information is provided by GameTDB.")))
+	copy(i.DisclaimerText[:len(i.DisclaimerText)-1], utf16.Encode([]rune(copyrightText(game))))
 
 	if v, ok := timePlayed[game.ID[:4]]; ok {
 		i.Header.TimesPlayedTableOffset = 6744
