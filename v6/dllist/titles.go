@@ -258,6 +258,12 @@ var regionToGameTDB = map[constants.Region]string{
 	constants.Japan: "NTSC-J",
 }
 
+// Titles that are always listed, whatever their region letter.
+var whitelistIDs = map[string]bool{
+	"HACA": true, // Mii Channel
+	"HABA": true, // Wii Shop Channel
+}
+
 var regionToCodeTDB = map[constants.Region]byte{
 	constants.NTSC:  'E',
 	constants.PAL:   'P',
@@ -351,7 +357,9 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 			continue
 		}
 
-		if game.Region == regionToGameTDB[l.region] || game.Region == "ALL" {
+		whitelisted := len(game.ID) >= 4 && whitelistIDs[game.ID[:4]]
+
+		if game.Region == regionToGameTDB[l.region] || game.Region == "ALL" || whitelisted {
 			titleType := defaultTitleType
 			if game.Type != "" {
 				if mapped, ok := constants.TitleTypeMap[game.Type]; ok && mapped != 0 {
@@ -388,7 +396,7 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 				continue
 			}
 
-			if game.ID[3] != regionToCodeTDB[l.region] {
+			if game.ID[3] != regionToCodeTDB[l.region] && !whitelisted {
 				continue
 			}
 
