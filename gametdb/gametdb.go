@@ -35,6 +35,7 @@ type Game struct {
 	ReleaseDate Date        `xml:"date"`
 	Rating      Rating      `xml:"rating"`
 	Publisher   string      `xml:"publisher"`
+	Developer   string      `xml:"developer"`
 	Controllers Controllers `xml:"input"`
 	Features    Features    `xml:"wi-fi"`
 	Languages   string      `xml:"languages"`
