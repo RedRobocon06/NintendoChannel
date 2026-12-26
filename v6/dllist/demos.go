@@ -5,8 +5,10 @@ import (
 	"NintendoChannel/constants"
 	"NintendoChannel/v6/info"
 	"bytes"
+	"encoding/xml"
 	"fmt"
 	"hash/crc32"
+	"os"
 	"regexp"
 	"strings"
 	"unicode"
@@ -32,84 +34,86 @@ type DemoTable struct {
 }
 
 type DemoEntry struct {
-	ID            uint32
-	Title         string
-	Subtitle      string
-	TitleID       uint32
-	CompanyOffset uint32
-	RemovalYear   uint16
-	RemovalMonth  uint8
-	RemovalDay    uint8
-	Unknown       uint32
-	RatingID      uint8
-	IsNew         uint8
-	NewTagIndex   uint8
+	ID       uint32 `xml:"id,attr"`
+	Title    string `xml:"title,attr"`
+	Subtitle string `xml:"subtitle,attr"`
+	TitleID  uint32 `xml:"titleid,attr"`
+	Company  string `xml:"company,attr"`
+	RatingID uint8  `xml:"rating,attr"`
+	New      bool   `xml:"new,attr"`
 }
 
-var RegionalDemos = map[constants.Region][]DemoEntry{
-	constants.NTSC: {
-		{ID: 839603576, Title: "100 Classic Books", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 76014458, Title: "America's Test Kitchen", Subtitle: "Pots de Crème Demo", TitleID: 1764120452, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 941060636, Title: "America's Test Kitchen", Subtitle: "Roasted Red Potatoes Demo", TitleID: 1764120452, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603577, Title: "Art Academy", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603578, Title: "Big Brain Academy", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 359174269, Title: "Brain Age Demo", TitleID: 33884163, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 568827099, Title: "Brain Age 2 Demo", TitleID: 284234639, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603579, Title: "Clubhouse Games", Subtitle: "(Darts)", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603580, Title: "Clubhouse Games", Subtitle: "(Turncoat)", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603581, Title: "Crosswords DS-Anagrams Demo", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 152017202, Title: "Crosswords DS-Crosswords Demo", TitleID: 1599282847, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603582, Title: "Crosswords DS-Wordsearch Demo", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603583, Title: "Custom Robo Arena", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 10},
-		{ID: 839603585, Title: "Elite Beat Agents", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 10},
-		{ID: 1972710029, Title: "Flash Focus Demo", TitleID: 697480931, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603586, Title: "Flipnote Studio Theater", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 1141533641, Title: "Fossil Fighters", Subtitle: "Cleaning Demo", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 1687629128, Title: "Fossil Fighters", Subtitle: "Gift Fossil (Air)", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 548229158, Title: "Fossil Fighters", Subtitle: "Gift Fossil (Earth)", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 918716973, Title: "Fossil Fighters", Subtitle: "Gift Fossil (Fire)", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 262123039, Title: "Fossil Fighters", Subtitle: "Gift Fossil (Neutral)", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 1557878207, Title: "Fossil Fighters", Subtitle: "Gift Fossil (Water)", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 2144771072, Title: "Fossil Fighters: Champions", TitleID: 1206858045, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 2043275873, Title: "Kirby Mass Attack", TitleID: 302350231, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603587, Title: "Magnetica", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603588, Title: "Mario Kart DS", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603589, Title: "Mario vs. Donkey Kong 2:", Subtitle: "March of the Minis", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603590, Title: "Mario vs. Donkey Kong:", Subtitle: "Mini-Land Mayhem!", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603591, Title: "Meteos", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603592, Title: "Metroid Prime Hunters", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 11},
-		{ID: 270763606, Title: "Mystery Case Files:", Subtitle: "MillionHeir", TitleID: 2042077528, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 1879850935, Title: "Personal Trainer: Cooking", Subtitle: "Lasagna Demo", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 187959385, Title: "Personal Trainer: Cooking", Subtitle: "Mac & Cheese Demo", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 692916852, Title: "Personal Trainer: Math", TitleID: 923223269, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 340771894, Title: "Picross 3D", TitleID: 1652375569, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603593, Title: "Picross DS", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603594, Title: "Planet Puzzle League", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603595, Title: "Pokémon Mystery Dungeon:", Subtitle: "Explorers of Sky Demo", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 2147201832, Title: "Pokémon Ranger: Guardian Signs", Subtitle: "Demo", TitleID: 2066395031, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603596, Title: "Pokémon Trozei!", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 1308838811, Title: "Rhythm Heaven", TitleID: 1231101988, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603597, Title: "Tetris DS", Subtitle: "(Push)", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603598, Title: "Tetris DS", Subtitle: "(Standard)", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-		{ID: 839603599, Title: "True Swing Golf", TitleID: 1737258670, CompanyOffset: 27296, RemovalYear: 65535, RemovalMonth: 255, RemovalDay: 255, RatingID: 9},
-	},
-	constants.PAL:   {},
-	constants.Japan: {},
+const demosPath = "v6/info/demos.xml"
+
+// RegionalDemos is filled from demos.xml by PopulateDemos.
+var RegionalDemos = map[constants.Region][]DemoEntry{}
+
+var demoRegions = map[string]constants.Region{
+	"USA":    constants.NTSC,
+	"Europe": constants.PAL,
+	"Japan":  constants.Japan,
 }
 
-// Limits built into the Nintendo Channel itself, go over either one and DS Download doesn't show.
+func loadDemos() {
+	data, err := os.ReadFile(demosPath)
+	common.CheckError(err)
+
+	var doc struct {
+		Regions []struct {
+			Name  string      `xml:"name,attr"`
+			Demos []DemoEntry `xml:"demo"`
+		} `xml:"region"`
+	}
+	common.CheckError(xml.Unmarshal(data, &doc))
+
+	for _, r := range doc.Regions {
+		region, ok := demoRegions[r.Name]
+		if !ok {
+			common.CheckError(fmt.Errorf("%s: unknown region %q", demosPath, r.Name))
+		}
+		RegionalDemos[region] = r.Demos
+	}
+}
+
+// Limits built into the Nintendo Channel, go over either one and DS Download doesn't show.
 const (
 	maxDemosPerList  = 30
 	maxDemosPerTitle = 5
 )
 
 func PopulateDemos() {
+	loadDemos()
+
 	dl := NewNinchDllist()
 	err := dl.Read(kaitai.NewStream(bytes.NewReader(constants.DLList)), nil, dl)
 	common.CheckError(err)
 
 	origDemos, err := dl.DemosTable()
 	common.CheckError(err)
+
+	for _, entries := range RegionalDemos {
+		for idx := range entries {
+			e := &entries[idx]
+			if e.Title != "" {
+				continue
+			}
+			found := false
+			for _, d := range origDemos {
+				if d.Id != e.ID {
+					continue
+				}
+				found = true
+				e.Title, e.Subtitle = strings.TrimRight(d.Title, "\x00"), strings.TrimRight(d.Subtitle, "\x00")
+				if e.RatingID == 0 {
+					e.RatingID = d.RatingId
+				}
+				break
+			}
+			if !found {
+				common.CheckError(fmt.Errorf("unknown title %d", e.ID))
+			}
+		}
+	}
 
 	origIDByKey := map[string]uint32{}
 	for _, d := range origDemos {
@@ -189,6 +193,19 @@ func (l *List) findTitleForDemo(demo DemoEntry) *TitleTable {
 	return fallback
 }
 
+func (l *List) companyOffsetByName(name string) uint32 {
+	offset := l.Header.CompanyTableOffset
+	for i, company := range activeCompanies {
+		if normCompanyName(company.Name) == normCompanyName(name) {
+			return l.Header.CompanyTableOffset + 128*uint32(i)
+		}
+		if company.Name == "Nintendo" {
+			offset = l.Header.CompanyTableOffset + 128*uint32(i)
+		}
+	}
+	return offset
+}
+
 func (l *List) MakeDemoTable() {
 	l.Header.DemoTableOffset = l.GetCurrentSize()
 
@@ -203,7 +220,7 @@ func (l *List) MakeDemoTable() {
 
 		titleID := demo.TitleID
 		ratingID := demo.RatingID
-		companyOffset := l.Header.CompanyTableOffset
+		companyOffset := l.companyOffsetByName("Nintendo")
 
 		if matched := l.findTitleForDemo(demo); matched != nil {
 			titleID = matched.ID
@@ -213,6 +230,13 @@ func (l *List) MakeDemoTable() {
 			if matched.CompanyOffset != 0 {
 				companyOffset = matched.CompanyOffset
 			}
+		}
+		if demo.Company != "" {
+			companyOffset = l.companyOffsetByName(demo.Company)
+		}
+		var isNew uint8
+		if demo.New {
+			isNew = 1
 		}
 		if ratingID < 8 {
 			ratingID = 8
@@ -224,13 +248,11 @@ func (l *List) MakeDemoTable() {
 			Subtitle:      subtitle,
 			TitleID:       titleID,
 			CompanyOffset: companyOffset,
-			RemovalYear:   demo.RemovalYear,
-			RemovalMonth:  demo.RemovalMonth,
-			RemovalDay:    demo.RemovalDay,
-			Unknown:       demo.Unknown,
+			RemovalYear:   0xFFFF,
+			RemovalMonth:  0xFF,
+			RemovalDay:    0xFF,
+			IsNew:         isNew,
 			RatingID:      ratingID,
-			IsNew:         demo.IsNew,
-			NewTagIndex:   demo.NewTagIndex,
 		})
 	}
 
