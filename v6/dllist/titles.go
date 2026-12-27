@@ -262,6 +262,7 @@ var regionToGameTDB = map[constants.Region]string{
 var whitelistIDs = map[string]bool{
 	"HACA": true, // Mii Channel
 	"HABA": true, // Wii Shop Channel
+	"AX8A": true, // Dr. Mario: Miracle Cure (3DS)
 }
 
 var regionToCodeTDB = map[constants.Region]byte{
