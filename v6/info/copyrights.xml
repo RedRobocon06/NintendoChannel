@@ -59,6 +59,10 @@
     />
 
 <!-- Nintendo DSiWare -->
+    <!--Bird & Beans-->
+    <!--Brain Age Express: Arts & Letters-->
+    <!--Brain Age Express: Math-->
+    <!--Brain Age Express: Sudoku-->
     <!--Dr. Mario Express-->
     <game
       id="KD9E"
@@ -69,11 +73,17 @@
       id="KGUE"
       text="© 2009 Nintendo."
     />
+	<!--Mario Calculator-->
+	<!--Mario Clock-->
     <!--Nintendo DSi Browser-->
     <game
       id="HNGE"
       text="© 2009 Nintendo."
     />
+	<!--Paper Airplane Chase-->
+	<!--Photo Dojo-->
+	<!--Puzzle League Express-->
+	<!--WarioWare: Snapped!-->
 
 <!-- Wii -->
     <!--Mario Kart Wii-->
