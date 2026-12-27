@@ -2,168 +2,207 @@
 
 <copyrights>
 <!-- Nintendo DS -->
+    <!--Brain Age-->
     <game
-      id="ANDE" <!--Brain Age-->
+      id="ANDE"
       text="© 2005-2006 Nintendo.&#10;© 2006 NIKOLI CO., Ltd."
     />
+	<!--Brain Age 2-->
 	<game
-      id="ANME" <!--Brain Age 2-->
+      id="ANME"
       text="© 2005-2007 Nintendo.&#10;© 2007 NIKOLI CO., Ltd."
     />
+	<!--Flash Focus-->
 	<game
-      id="AG3E" <!--Flash Focus-->
+      id="AG3E"
       text="© 2007 Nintendo.&#10;© 2007 NBGI."
     />
+	<!--Kirby Mass Attack-->
 	<game
-      id="TADE" <!--Kirby Mass Attack-->
+      id="TADE"
       text="© 2011 Nintendo / HAL Laboratory, Inc."
     />
+    <!--Mario Hoops 3-on-3-->
     <game
-      id="AB3E" <!--Mario Hoops 3-on-3-->
+      id="AB3E"
       text="© 2006 Nintendo.&#10;© 2006 SQUARE ENIX."
     />
+    <!--Mario Kart DS-->
     <game
-      id="AMCE" <!--Mario Kart DS-->
+      id="AMCE"
       text="© 2005 Nintendo."
     />
+    <!--Mario Party DS-->
     <game
-      id="A8TE" <!--Mario Party DS-->
+      id="A8TE"
       text="© 2007 Nintendo.&#10;© 2007 HUDSON SOFT."
     />
+    <!--New Super Mario Bros.-->
     <game
-      id="A2DE" <!--New Super Mario Bros.-->
+      id="A2DE"
       text="© 2006 Nintendo."
     />
+    <!--Planet Puzzle League-->
     <game
-      id="A8NE" <!--Planet Puzzle League-->
+      id="A8NE"
       text="© 2007 Nintendo / INTELLIGENT SYSTEMS."
     />
+    <!--Super Mario 64 DS-->
     <game
-      id="ASME" <!--Super Mario 64 DS-->
+      id="ASME"
       text="© 2004 Nintendo."
     />
+    <!--WarioWare D.I.Y.-->
     <game
-      id="UORE" <!--WarioWare D.I.Y.-->
+      id="UORE"
       text="© 2009-2010 Nintendo.&#10;Co-developed by INTELLIGENT SYSTEMS."
     />
 
 <!-- Nintendo DSiWare -->
+    <!--Dr. Mario Express-->
     <game
-      id="KD9E" <!--Dr. Mario Express-->
+      id="KD9E"
       text="© 2008-2009 Nintendo."
     />
+    <!--Flipnote Studio-->
     <game
-      id="KGUE" <!--Flipnote Studio-->
+      id="KGUE"
       text="© 2009 Nintendo."
     />
+    <!--Nintendo DSi Browser-->
     <game
-      id="HNGE" <!--Nintendo DSi Browser-->
+      id="HNGE"
       text="© 2009 Nintendo."
     />
 
 <!-- Wii -->
+    <!--Mario Kart Wii-->
     <game
-      id="RMCE" <!--Mario Kart Wii-->
+      id="RMCE"
       text="© 2008 Nintendo."
     />
+    <!--Mario Party 8-->
     <game
-      id="RM8E" <!--Mario Party 8-->
+      id="RM8E"
       text="© 2007 Nintendo.&#10;© 2007 HUDSON SOFT."
     />
+    <!--New Super Mario Bros. Wii-->
     <game
-      id="SMNE" <!--New Super Mario Bros. Wii-->
+      id="SMNE"
       text="© 2009 Nintendo."
     />
+    <!--Rhythm Heaven Fever-->
     <game
-      id="SOME" <!--Rhythm Heaven Fever-->
+      id="SOME"
       text="© 2011-2012 Nintendo.&#10;© 2011-2012 Tsunku♂.&#10;Co-developed by TNX."
     />
+    <!--Super Mario Galaxy-->
     <game
-      id="RMGE" <!--Super Mario Galaxy-->
+      id="RMGE"
       text="© 2007 Nintendo."
     />
+    <!--Super Mario Galaxy 2-->
     <game
-      id="SB4E" <!--Super Mario Galaxy 2-->
+      id="SB4E"
       text="© 2010 Nintendo."
     />
+    <!--Super Smash Bros. Brawl-->
     <game
-      id="RSBE" <!--Super Smash Bros. Brawl-->
+      id="RSBE"
       text="© 2008 Nintendo / HAL Laboratory, Inc.&#10;Characters: © Nintendo / HAL Laboratory, Inc. /&#10;Pokémon. / Creatures Inc. / GAME FREAK Inc. /&#10;SHIGESATO ITOI / APE Inc. /&#10;INTELLIGENT SYSTEMS / Konami&#10;Digital Entertainment Co., Ltd. / SEGA"
     />
+    <!--WarioWare Smooth Moves-->
     <game
-      id="RODE" <!--WarioWare Smooth Moves-->
+      id="RODE"
       text="© 2006-2007 Nintendo.&#10;Co-developed by INTELLIGENT SYSTEMS."
     />
+    <!--Wii Play-->
     <game
-      id="RHAE" <!--Wii Play-->
+      id="RHAE"
       text="© 2006-2007 Nintendo."
     />
+    <!--Wii Play Motion-->
     <game
-      id="SC8E" <!--Wii Play Motion-->
+      id="SC8E"
       text="© 2011 Nintendo."
     />
 
 <!-- WiiWare -->
+    <!--Dr. Mario Online Rx-->
     <game
-      id="WDME" <!--Dr. Mario Online Rx-->
+      id="WDME"
       text="© 2008 Nintendo."
     />
 
 <!-- Wii Channels -->
+	<!--Amazon Instant Video-->
 	<game
-      id="HCWE" <!--Amazon Instant Video-->
+      id="HCWE"
       text="© 1996-2013 Amazon.com, Inc."
     />
+    <!--Check Mii Out Channel-->
     <game
-      id="HAPE" <!--Check Mii Out Channel-->
+      id="HAPE"
       text="© 2007 Nintendo."
     />
+	<!--Crunchyroll-->
 	<game
-      id="HC4E" <!--Crunchyroll-->
+      id="HC4E"
       text="© 2015 Otter Media Holdings, LLC."
     />
+    <!--Everybody Votes Channel-->
     <game
-      id="HAJE" <!--Everybody Votes Channel-->
+      id="HAJE"
       text="© 2007 Nintendo."
     />
+	<!--Forecast Channel-->
 	<game
-      id="HAFE" <!--Forecast Channel-->
+      id="HAFE"
       text="© 2006 Nintendo."
     />
+	<!--Hulu Plus-->
 	<game
-      id="HCQE" <!--Hulu Plus-->
+      id="HCQE"
       text="© 2012 Hulu."
     />
+	<!--Internet Channel-->
 	<game
-      id="HADE" <!--Internet Channel-->
+      id="HADE"
       text="© 2006 Nintendo."
     />
+	<!--Mii Channel-->
 	<game
-      id="HACA" <!--Mii Channel-->
+      id="HACA"
       text="© 2006 Nintendo."
     />
+	<!--News Channel-->
 	<game
-      id="HAGE" <!--News Channel-->
+      id="HAGE"
       text="© 2007 Nintendo."
     />
+	<!--Netflix-->
 	<game
-      id="HCLE" <!--Netflix-->
+      id="HCLE"
       text="© 1997-2010 Netflix, Inc."
     />
+	<!--Nintendo Channel-->
 	<game
-      id="HATE" <!--Nintendo Channel-->
+      id="HATE"
       text="© 2008 Nintendo."
     />
+	<!--Wii Shop Channel-->
 	<game
-      id="HABA" <!--Wii Shop Channel-->
+      id="HABA"
       text="© 2006 Nintendo."
     />
+	<!--Wii Speak Channel-->
 	<game
-      id="HCFE" <!--Wii Speak Channel-->
+      id="HCFE"
       text="© 2008 Nintendo."
     />
+	<!--YouTube-->
 	<game
-      id="HCXE" <!--YouTube-->
+      id="HCXE"
       text="© 2012 YouTube, LLC."
     />
 
