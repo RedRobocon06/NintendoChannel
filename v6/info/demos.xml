@@ -20,6 +20,7 @@
       rating="9"
       new="true"
     />
+<!--
     <demo
       id="941060636"
       title="America's Test Kitchen"
@@ -28,6 +29,7 @@
       rating="9"
       new="true"
     />
+-->
 <!--
     <demo
       id="3968879535"
@@ -127,6 +129,7 @@
       subtitle="Gift Fossil (Air)"
       titleid="1737258670"
       rating="9"
+	  new="true"
     />
 <!--
     <demo
@@ -135,6 +138,7 @@
       subtitle="Gift Fossil (Earth)"
       titleid="1737258670"
       rating="9"
+	  new="true"
     />
 -->
 <!--
@@ -144,6 +148,7 @@
       subtitle="Gift Fossil (Fire)"
       titleid="1737258670"
       rating="9"
+	  new="true"
     />
 -->
 <!--
@@ -153,6 +158,7 @@
       subtitle="Gift Fossil (Neutral)"
       titleid="1737258670"
       rating="9"
+	  new="true"
     />
 -->
 <!--
@@ -162,6 +168,7 @@
       subtitle="Gift Fossil (Water)"
       titleid="1737258670"
       rating="9"
+	  new="true"
     />
 -->
     <demo
@@ -233,6 +240,7 @@
       rating="9"
       new="true"
     />
+<!--
     <demo
       id="187959385"
       title="Personal Trainer: Cooking"
@@ -241,6 +249,7 @@
       rating="9"
       new="true"
     />
+-->
     <demo
       id="692916852"
       title="Personal Trainer: Math"
@@ -267,6 +276,7 @@
       titleid="1737258670"
       rating="9"
     />
+<!--
     <demo
       id="839603595"
       title="Pokémon Mystery Dungeon:"
