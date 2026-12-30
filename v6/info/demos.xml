@@ -18,18 +18,14 @@
       subtitle="Pots de Crème Demo"
       titleid="1764120452"
       rating="9"
-      new="true"
     />
-<!--
     <demo
       id="941060636"
       title="America's Test Kitchen"
       subtitle="Roasted Red Potatoes Demo"
       titleid="1764120452"
       rating="9"
-      new="true"
     />
--->
 <!--
     <demo
       id="3968879535"
@@ -110,12 +106,14 @@
       titleid="697480931"
       rating="9"
     />
+<!--
     <demo
       id="1314786853"
       title="Flipnote Studio Theater"
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="1141533641"
       title="Fossil Fighters"
@@ -129,28 +127,21 @@
       subtitle="Gift Fossil (Air)"
       titleid="1737258670"
       rating="9"
-	  new="true"
     />
-<!--
     <demo
       id="548229158"
       title="Fossil Fighters"
       subtitle="Gift Fossil (Earth)"
       titleid="1737258670"
       rating="9"
-	  new="true"
     />
--->
-<!--
     <demo
       id="918716973"
       title="Fossil Fighters"
       subtitle="Gift Fossil (Fire)"
       titleid="1737258670"
       rating="9"
-	  new="true"
     />
--->
 <!--
     <demo
       id="262123039"
@@ -158,17 +149,13 @@
       subtitle="Gift Fossil (Neutral)"
       titleid="1737258670"
       rating="9"
-	  new="true"
     />
--->
-<!--
     <demo
       id="1557878207"
       title="Fossil Fighters"
       subtitle="Gift Fossil (Water)"
       titleid="1737258670"
       rating="9"
-	  new="true"
     />
 -->
     <demo
@@ -238,7 +225,6 @@
       subtitle="Lasagna Demo"
       titleid="1737258670"
       rating="9"
-      new="true"
     />
 <!--
     <demo
@@ -247,7 +233,6 @@
       subtitle="Mac &amp; Cheese Demo"
       titleid="1737258670"
       rating="9"
-      new="true"
     />
 -->
     <demo
@@ -306,6 +291,7 @@
       titleid="1231101988"
       rating="9"
     />
+<!--
     <demo
       id="839603597"
       title="Tetris DS"
@@ -313,6 +299,7 @@
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="839603598"
       title="Tetris DS"
