@@ -19,6 +19,7 @@
       titleid="1764120452"
       rating="9"
     />
+<!--
     <demo
       id="941060636"
       title="America's Test Kitchen"
@@ -26,6 +27,7 @@
       titleid="1764120452"
       rating="9"
     />
+-->
 <!--
     <demo
       id="3968879535"
@@ -106,14 +108,6 @@
       titleid="697480931"
       rating="9"
     />
-<!--
-    <demo
-      id="1314786853"
-      title="Flipnote Studio Theater"
-      titleid="1737258670"
-      rating="9"
-    />
--->
     <demo
       id="1141533641"
       title="Fossil Fighters"
@@ -164,6 +158,14 @@
       titleid="1206858045"
       rating="9"
     />
+<!--
+    <demo
+      id="1314786853"
+      title="Hotel Dusk: Room 215"
+      titleid="1737258670"
+      rating="11"
+    />
+-->
     <demo
       id="2043275873"
       title="Kirby Mass Attack"
@@ -291,7 +293,6 @@
       titleid="1231101988"
       rating="9"
     />
-<!--
     <demo
       id="839603597"
       title="Tetris DS"
@@ -299,7 +300,6 @@
       titleid="1737258670"
       rating="9"
     />
--->
     <demo
       id="839603598"
       title="Tetris DS"
