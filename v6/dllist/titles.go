@@ -518,15 +518,20 @@ func (l *List) GenerateTitleStruct(games *[]gametdb.Game, defaultTitleType const
 				continue
 			}
 
-			i := info.Info{}
-			i.MakeHeader(id, titleID, game.Controllers.Players, companyID, table.TitleType, table.ReleaseYear, table.ReleaseMonth, table.ReleaseDay)
-			i.RatingID = table.RatingID
-
 			// DS games that have a demo get a "DS Download Service" tab on their info page.
 			var demos []info.DemoTable
 			if defaultTitleType == constants.NintendoDS {
 				demos = MatchDemos(l.region, id, fullTitle)
 			}
+			// The channel appears to hide the tab for DSi-enhanced titles, so list those as DS.
+			if len(demos) > 0 && table.TitleType == constants.NintendoDSi {
+				table.TitleType = constants.NintendoDS
+				l.TitleTable[len(l.TitleTable)-1].TitleType = constants.NintendoDS
+			}
+
+			i := info.Info{}
+			i.MakeHeader(id, titleID, game.Controllers.Players, companyID, table.TitleType, table.ReleaseYear, table.ReleaseMonth, table.ReleaseDay)
+			i.RatingID = table.RatingID
 
 			videos := l.MatchVideos(game.ID, fullTitle)
 			if len(videos) > 0 {
