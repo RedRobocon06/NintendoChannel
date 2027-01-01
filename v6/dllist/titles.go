@@ -660,13 +660,26 @@ func (l *List) SetGenre(game *gametdb.Game) [3]byte {
 func (l *List) MakeNewTitleTable() {
 	l.Header.NewTitleTableOffset = l.GetCurrentSize()
 
-	titleSize := uint32(binary.Size(TitleTable{}))
+	var newTitles []int
 	for i, title := range l.TitleTable {
 		if title.ReleaseYear != 0xFFFF && title.ReleaseMonth != 0xFF &&
 			title.ReleaseDay != 0xFF && title.ReleaseYear >= 2019 {
-			offset := l.Header.TitleTableOffset + uint32(i)*titleSize
-			l.NewTitleTable = append(l.NewTitleTable, offset)
+			newTitles = append(newTitles, i)
 		}
+	}
+
+	releaseDate := func(i int) int {
+		title := l.TitleTable[i]
+		return int(title.ReleaseYear)<<16 | int(title.ReleaseMonth)<<8 | int(title.ReleaseDay)
+	}
+	slices.SortStableFunc(newTitles, func(a, b int) int {
+		return releaseDate(b) - releaseDate(a)
+	})
+
+	titleSize := uint32(binary.Size(TitleTable{}))
+	for _, i := range newTitles {
+		offset := l.Header.TitleTableOffset + uint32(i)*titleSize
+		l.NewTitleTable = append(l.NewTitleTable, offset)
 	}
 
 	l.Header.NumberOfNewTitleTables = uint32(len(l.NewTitleTable))
