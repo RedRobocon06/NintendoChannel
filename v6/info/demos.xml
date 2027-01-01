@@ -4,20 +4,19 @@
 -->
 <demos>
   <region name="USA">
-<!--
     <demo
       id="839603576"
       title="100 Classic Books"
       titleid="1737258670"
       rating="9"
     />
--->
     <demo
       id="76014458"
       title="America's Test Kitchen"
       subtitle="Pots de Crème Demo"
       titleid="1764120452"
       rating="9"
+	  expires="2027-12-31"
     />
 <!--
     <demo
@@ -26,9 +25,9 @@
       subtitle="Roasted Red Potatoes Demo"
       titleid="1764120452"
       rating="9"
+	  expires="2027-12-31"
     />
 -->
-<!--
     <demo
       id="839603577"
       title="Art Academy"
@@ -41,7 +40,6 @@
       titleid="1737258670"
       rating="9"
     />
--->
     <demo
       id="359174269"
       title="Brain Age Demo"
@@ -54,7 +52,6 @@
       titleid="430696187"
       rating="9"
     />
-<!--
     <demo
       id="839603579"
       title="Clubhouse Games"
@@ -69,7 +66,6 @@
       titleid="1737258670"
       rating="9"
     />
--->
     <demo
       id="839603581"
       title="Crosswords DS-Anagrams Demo"
@@ -121,6 +117,7 @@
       subtitle="Gift Fossil (Air)"
       titleid="1737258670"
       rating="9"
+	  expires="2027-12-31"
     />
     <demo
       id="548229158"
@@ -128,6 +125,7 @@
       subtitle="Gift Fossil (Earth)"
       titleid="1737258670"
       rating="9"
+	  expires="2027-12-31"
     />
     <demo
       id="918716973"
@@ -135,6 +133,7 @@
       subtitle="Gift Fossil (Fire)"
       titleid="1737258670"
       rating="9"
+	  expires="2027-12-31"
     />
 <!--
     <demo
@@ -143,6 +142,7 @@
       subtitle="Gift Fossil (Neutral)"
       titleid="1737258670"
       rating="9"
+	  expires="2027-12-31"
     />
     <demo
       id="1557878207"
@@ -150,6 +150,7 @@
       subtitle="Gift Fossil (Water)"
       titleid="1737258670"
       rating="9"
+	  expires="2027-12-31"
     />
 -->
     <demo
@@ -186,6 +187,7 @@
       titleid="1737258670"
       rating="9"
     />
+<!--
     <demo
       id="839603589"
       title="Mario vs. Donkey Kong 2:"
@@ -193,6 +195,7 @@
       titleid="1737258670"
       rating="9"
     />
+-->
     <demo
       id="839603590"
       title="Mario vs. Donkey Kong:"
@@ -227,6 +230,7 @@
       subtitle="Lasagna Demo"
       titleid="1737258670"
       rating="9"
+	  expires="2027-12-31"
     />
 <!--
     <demo
@@ -235,6 +239,7 @@
       subtitle="Mac &amp; Cheese Demo"
       titleid="1737258670"
       rating="9"
+	  expires="2027-12-31"
     />
 -->
     <demo
@@ -249,21 +254,20 @@
       titleid="1652375569"
       rating="9"
     />
-<!--
     <demo
       id="839603593"
       title="Picross DS"
       titleid="1737258670"
       rating="9"
     />
--->
+<!--
     <demo
       id="839603594"
       title="Planet Puzzle League"
       titleid="1737258670"
       rating="9"
     />
-<!--
+-->
     <demo
       id="839603595"
       title="Pokémon Mystery Dungeon:"
@@ -271,7 +275,6 @@
       titleid="1737258670"
       rating="9"
     />
--->
     <demo
       id="2147201832"
       title="Pokémon Ranger: Guardian Signs"
