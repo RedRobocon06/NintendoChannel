@@ -78,7 +78,7 @@
     <!--Nintendo DSi Browser-->
     <game
       id="HNGE"
-      text="© 2009 Nintendo."
+      text="© 2008-2009 Nintendo.&#10;© 1995-2009 Opera Software ASA."
     />
 	<!--Paper Airplane Chase-->
 	<!--Photo Dojo-->
@@ -178,7 +178,7 @@
 	<!--Internet Channel-->
 	<game
       id="HADE"
-      text="© 2006 Nintendo."
+      text="© 2006-2007 Nintendo.&#10;© 1995-2007 Opera Software ASA."
     />
 	<!--Mii Channel-->
 	<game
@@ -198,7 +198,7 @@
 	<!--Nintendo Channel-->
 	<game
       id="HATE"
-      text="© 2008 Nintendo."
+      text="© 2007-2008 Nintendo."
     />
 	<!--Wii Shop Channel-->
 	<game
