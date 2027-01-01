@@ -11,6 +11,7 @@ import (
 	"os"
 	"regexp"
 	"strings"
+	"time"
 	"unicode"
 	"unicode/utf16"
 
@@ -41,6 +42,21 @@ type DemoEntry struct {
 	Company  string `xml:"company,attr"`
 	RatingID uint8  `xml:"rating,attr"`
 	New      bool   `xml:"new,attr"`
+	Expiration string `xml:"expiration,attr"`
+}
+
+func removalDate(expiration string) (uint16, uint8, uint8, error) {
+	if expiration == "" {
+		return 0xFFFF, 0xFF, 0xFF, nil
+	}
+	date, err := time.Parse("1/2/06", expiration)
+	if err != nil {
+		date, err = time.Parse("1/2/2006", expiration)
+	}
+	if err != nil {
+		return 0, 0, 0, err
+	}
+	return uint16(date.Year()), uint8(date.Month()), uint8(date.Day()), nil
 }
 
 const demosPath = "v6/info/demos.xml"
@@ -241,6 +257,8 @@ func (l *List) MakeDemoTable() {
 		if ratingID < 8 {
 			ratingID = 8
 		}
+		year, month, day, err := removalDate(demo.Expiration)
+		common.CheckError(err)
 
 		l.DemoTable = append(l.DemoTable, DemoTable{
 			ID:            demo.ID,
@@ -248,9 +266,9 @@ func (l *List) MakeDemoTable() {
 			Subtitle:      subtitle,
 			TitleID:       titleID,
 			CompanyOffset: companyOffset,
-			RemovalYear:   0xFFFF,
-			RemovalMonth:  0xFF,
-			RemovalDay:    0xFF,
+			RemovalYear:   year,
+			RemovalMonth:  month,
+			RemovalDay:    day,
 			IsNew:         isNew,
 			RatingID:      ratingID,
 		})
